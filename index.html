@@ -64,7 +64,7 @@
      pulled the full variable font on both the weight and optical-size axes plus
      a separate italic file, for several times the bytes. -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/styles.css?v=91acbe77" />
 
 <!-- Structured data: who this page is about and the main projects. Every
      value is drawn from the page itself; there is deliberately no telephone
@@ -341,8 +341,7 @@
     <div class="container">
       <h2 class="section-title">Projects</h2>
       <p class="section-intro">
-        Featured work first, each with a write-up. Below that are my systems
-        projects in C and C++, then smaller experiments.
+        Tap <strong>More details</strong> on any card, or open a case study for the full write-up.
       </p>
 
       <h3 class="subsection-title">Featured</h3>
@@ -353,34 +352,32 @@
           <div class="feature-media stat-media">
             <div class="stat-headline">
               <span class="stat-number">35.0%</span>
-              <span class="stat-caption">test balanced accuracy across 18 models</span>
+              <span class="stat-caption">accuracy picking 1 of 18 models</span>
             </div>
             <div class="stat-headline">
               <span class="stat-number" style="font-size:1.8rem;color:var(--text-muted)">5.6%</span>
-              <span class="stat-caption">random guessing</span>
-            </div>
-            <div class="stat-headline">
-              <span class="stat-number" style="font-size:1.8rem">~70%</span>
-              <span class="stat-caption">names the right lab (OpenAI, Google, Anthropic…)</span>
+              <span class="stat-caption">random guess</span>
             </div>
           </div>
           <div class="feature-body">
             <p class="feature-kicker">Deep learning · course project</p>
             <h4 class="feature-name">Name That LLM</h4>
             <p class="feature-summary">
-              Given a short passage, which of 18 language models wrote it? A term
-              project for CSCI 490 Deep Learning, on a Kaggle dataset of 2,699 passages.
+              Which of 18 LLMs wrote a passage? Five classifiers, from TF-IDF to a LoRA fine-tuned Qwen3.
             </p>
-            <ul class="feature-points">
-              <li>Compared <strong>five models</strong> on a split by prompt, so every test passage answers a prompt the model never saw: TF-IDF + logistic regression, an MLP, a BiLSTM, fully fine-tuned DistilRoBERTa, and Qwen3-0.6B with LoRA.</li>
-              <li><strong>Qwen3 + LoRA did best</strong> (0.350 test balanced accuracy). Telling apart models from the same lab was the hard part.</li>
-              <li>Ablations show punctuation carries signal but is <strong>redundant with word choice</strong>; removing it barely hurts the n-gram model.</li>
-              <li>3 seeds per model and 95% bootstrap intervals over prompts, so I could tell real gains from noise.</li>
-            </ul>
-            <ul class="tech-tags" aria-label="Technologies">
-              <li>Python</li><li>PyTorch</li><li>Transformers</li><li>PEFT / LoRA</li><li>scikit-learn</li><li>Colab</li>
-            </ul>
-            <p class="ai-note"><strong>How it was made:</strong> I chose the task, split, models and research question, ran every experiment, and checked the numbers. Claude Code wrote most of the scripts.</p>
+            <details class="more-toggle">
+              <summary>More details</summary>
+              <ul class="feature-points">
+                <li>Compared <strong>five models</strong> on a split by prompt, so every test passage answers a prompt the model never saw: TF-IDF + logistic regression, an MLP, a BiLSTM, fully fine-tuned DistilRoBERTa, and Qwen3-0.6B with LoRA.</li>
+                <li><strong>Qwen3 + LoRA did best</strong> (0.350 test balanced accuracy) and names the right lab ~70% of the time. Telling apart models from the same lab was the hard part.</li>
+                <li>Ablations show punctuation carries signal but is <strong>redundant with word choice</strong>; removing it barely hurts the n-gram model.</li>
+                <li>3 seeds per model and 95% bootstrap intervals over prompts, so I could tell real gains from noise.</li>
+              </ul>
+              <ul class="tech-tags" aria-label="Technologies">
+                <li>Python</li><li>PyTorch</li><li>Transformers</li><li>PEFT / LoRA</li><li>scikit-learn</li><li>Colab</li>
+              </ul>
+              <p class="ai-note"><strong>How it was made:</strong> I chose the task, split, models and research question, ran every experiment, and checked the numbers. Claude Code wrote most of the scripts.</p>
+            </details>
             <div class="project-links">
               <a href="projects/guess-that-llm.html" class="btn btn-small btn-primary">Case study <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a href="https://github.com/CFrancis03/guess-that-llm/blob/main/report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-file"/></svg> Report (PDF)</a>
@@ -399,19 +396,21 @@
             <p class="feature-kicker">Interactive ML explainer · TypeScript</p>
             <h4 class="feature-name">Threshold</h4>
             <p class="feature-summary">
-              Seven puzzles that teach how a neural network works. You build one by hand,
-              one neuron at a time, then hand the job to gradient descent and watch it learn.
+              Seven puzzles that teach how neural networks learn: build one by hand, then let gradient descent take over.
             </p>
-            <ul class="feature-points">
-              <li>Drag a connection to change its weight, or a neuron to change its bias, and the <strong>decision boundary redraws live</strong>.</li>
-              <li>Forward pass, backpropagation and training are <strong>written from scratch</strong> with no ML libraries, so the code is part of the explanation.</li>
-              <li><strong>Backprop is checked against numerical gradients</strong> across 4 network shapes, 4 activations and 2 loss functions.</li>
-              <li>Tests prove every level is solvable, and check level 4's claim that one neuron can't learn XOR across 68,000 settings.</li>
-            </ul>
-            <ul class="tech-tags" aria-label="Technologies">
-              <li>TypeScript</li><li>React</li><li>Vite</li><li>Vitest</li><li>SVG</li><li>GitHub Actions</li>
-            </ul>
-            <p class="ai-note"><strong>How it was made:</strong> built with Claude Code writing most of the code, under my direction and review.</p>
+            <details class="more-toggle">
+              <summary>More details</summary>
+              <ul class="feature-points">
+                <li>Drag a connection to change its weight, or a neuron to change its bias, and the <strong>decision boundary redraws live</strong>.</li>
+                <li>Forward pass, backpropagation and training are <strong>written from scratch</strong> with no ML libraries, so the code is part of the explanation.</li>
+                <li><strong>Backprop is checked against numerical gradients</strong> across 4 network shapes, 4 activations and 2 loss functions.</li>
+                <li>Tests prove every level is solvable, and check level 4's claim that one neuron can't learn XOR across 68,000 settings.</li>
+              </ul>
+              <ul class="tech-tags" aria-label="Technologies">
+                <li>TypeScript</li><li>React</li><li>Vite</li><li>Vitest</li><li>SVG</li><li>GitHub Actions</li>
+              </ul>
+              <p class="ai-note"><strong>How it was made:</strong> built with Claude Code writing most of the code, under my direction and review.</p>
+            </details>
             <div class="project-links">
               <a href="projects/threshold.html" class="btn btn-small btn-primary">Case study <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a href="https://cfrancis03.github.io/Threshold/" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-external"/></svg> Try it</a>
@@ -430,19 +429,21 @@
             <p class="feature-kicker">Study tool · TypeScript + Pyodide</p>
             <h4 class="feature-name">Python Lab</h4>
             <p class="feature-summary">
-              A game-like study app for my Python course: a quest map of 13 regions with
-              lessons, code challenges and boss battles, running real Python in the browser.
+              A study game for my Python course that runs real Python in the browser.
             </p>
-            <ul class="feature-points">
-              <li>Runs <strong>CPython in the browser</strong> (Pyodide in a Web Worker), self-hosted and cached by a service worker, so it <strong>works offline</strong>.</li>
-              <li>Review mode targets your weakest topics. Also has timed mock exams and <strong>spaced-repetition</strong> flashcards (1, 3, 7, 14, 30 days).</li>
-              <li>CI checks every answer against real CPython, then again inside Pyodide, so <strong>the answer key can't be wrong</strong>.</li>
-              <li>Passes an <strong>axe-core WCAG 2.1 AA</strong> audit in both themes. First load is about 205 kB gzipped; the editor and Python runtime load only when needed.</li>
-            </ul>
-            <ul class="tech-tags" aria-label="Technologies">
-              <li>TypeScript</li><li>React</li><li>Pyodide</li><li>Web Workers</li><li>Service Worker</li><li>zod</li>
-            </ul>
-            <p class="ai-note"><strong>How it was made:</strong> built for my own course, with Claude Code writing most of the code under my direction and review.</p>
+            <details class="more-toggle">
+              <summary>More details</summary>
+              <ul class="feature-points">
+                <li>Runs <strong>CPython in the browser</strong> (Pyodide in a Web Worker), self-hosted and cached by a service worker, so it <strong>works offline</strong>.</li>
+                <li>Review mode targets your weakest topics. Also has timed mock exams and <strong>spaced-repetition</strong> flashcards (1, 3, 7, 14, 30 days).</li>
+                <li>CI checks every answer against real CPython, then again inside Pyodide, so <strong>the answer key can't be wrong</strong>.</li>
+                <li>Passes an <strong>axe-core WCAG 2.1 AA</strong> audit in both themes. First load is about 205 kB gzipped; the editor and Python runtime load only when needed.</li>
+              </ul>
+              <ul class="tech-tags" aria-label="Technologies">
+                <li>TypeScript</li><li>React</li><li>Pyodide</li><li>Web Workers</li><li>Service Worker</li><li>zod</li>
+              </ul>
+              <p class="ai-note"><strong>How it was made:</strong> built for my own course, with Claude Code writing most of the code under my direction and review.</p>
+            </details>
             <div class="project-links">
               <a href="projects/pylab.html" class="btn btn-small btn-primary">Case study <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a href="https://cfrancis03.github.io/pylab/" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-external"/></svg> Try it</a>
@@ -461,19 +462,20 @@
             <p class="feature-kicker">Team project · full stack</p>
             <h4 class="feature-name">Sales Quote &amp; Purchase Order System</h4>
             <p class="feature-summary">
-              A team project for CSCI 467 (Software Engineering). Sales associates build
-              quotes for customers, headquarters reviews and approves them, and approved
-              quotes become purchase orders.
+              Team project: a quote-to-purchase-order system with a Flask API and PHP front end.
             </p>
-            <ul class="feature-points">
-              <li><strong>Flask + SQLAlchemy JSON API</strong> with database migrations and seed data, and a PHP front end that proxies to it.</li>
-              <li><strong>Admin, sales and user roles</strong> with session login. Every write must carry a <strong>CSRF token</strong>.</li>
-              <li>Connects to <strong>two legacy systems</strong>: customer records in the course's MySQL database, and an external purchase-order service.</li>
-              <li>Designed from a use-case model and the ER diagram shown above.</li>
-            </ul>
-            <ul class="tech-tags" aria-label="Technologies">
-              <li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>SQLite</li><li>MySQL</li><li>PHP</li>
-            </ul>
+            <details class="more-toggle">
+              <summary>More details</summary>
+              <ul class="feature-points">
+                <li><strong>Flask + SQLAlchemy JSON API</strong> with database migrations and seed data, and a PHP front end that proxies to it.</li>
+                <li><strong>Admin, sales and user roles</strong> with session login. Every write must carry a <strong>CSRF token</strong>.</li>
+                <li>Connects to <strong>two legacy systems</strong>: customer records in the course's MySQL database, and an external purchase-order service.</li>
+                <li>Designed from a use-case model and the ER diagram shown above.</li>
+              </ul>
+              <ul class="tech-tags" aria-label="Technologies">
+                <li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>SQLite</li><li>MySQL</li><li>PHP</li>
+              </ul>
+            </details>
             <div class="project-links">
               <a href="https://github.com/cfrancis03/CSCI467-Group-Project" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
             </div>
@@ -490,14 +492,16 @@
           </div>
           <p class="project-size">~1,000 lines · no dependencies</p>
           <p class="project-description">
-            A terminal text editor modeled on antirez's <em>kilo</em>. It talks to the
-            terminal directly, using termios for raw mode and ANSI escape codes to draw the screen.
+            A terminal text editor in C, modeled on antirez's <em>kilo</em>.
           </p>
-          <ul class="project-points">
+          <details class="more-toggle">
+            <summary>More details</summary>
+            <ul class="project-points">
             <li>Syntax highlighting for C/C++</li>
             <li>Incremental search with match navigation</li>
             <li>Warns before quitting with unsaved changes</li>
           </ul>
+          </details>
           <div class="project-links">
             <a href="https://github.com/cfrancis03/ceditr" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
           </div>
@@ -510,14 +514,16 @@
           </div>
           <p class="project-size">small, educational</p>
           <p class="project-description">
-            A minimal Unix shell: a read–parse–execute loop that launches programs with
-            <code>fork</code>, <code>execvp</code> and <code>waitpid</code>.
+            A minimal Unix shell built on <code>fork</code>, <code>execvp</code> and <code>waitpid</code>.
           </p>
-          <ul class="project-points">
+          <details class="more-toggle">
+            <summary>More details</summary>
+            <ul class="project-points">
             <li>Built-ins: <code>cd</code>, <code>echo</code>, <code>help</code>, <code>exit</code></li>
             <li>Runs any program on <code>PATH</code></li>
             <li>Next: pipes and redirection</li>
           </ul>
+          </details>
           <div class="project-links">
             <a href="https://github.com/cfrancis03/Thesh" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
           </div>
@@ -530,14 +536,16 @@
           </div>
           <p class="project-size">in progress · scanner stage</p>
           <p class="project-description">
-            A C++ port of the Lox language from <em>Crafting Interpreters</em>. The scanner
-            is done: a REPL that turns source code into tokens.
+            A C++ port of Lox from <em>Crafting Interpreters</em>. The scanner is done.
           </p>
-          <ul class="project-points">
+          <details class="more-toggle">
+            <summary>More details</summary>
+            <ul class="project-points">
             <li>Keywords, identifiers, numbers and strings</li>
             <li>One- and two-character operators</li>
             <li>Next: parser, AST and tree-walk evaluator</li>
           </ul>
+          </details>
           <div class="project-links">
             <a href="https://github.com/cfrancis03/clox" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
           </div>
@@ -549,10 +557,8 @@
         <li class="more-item">
           <span class="more-name">Silicon Ascent <span class="more-lang">TypeScript · game</span></span>
           <span class="more-desc">
-            A browser tycoon game: grow a tech company from a 1978 garage to 2045. It has a
-            300-node tech tree, rival companies, and an online leaderboard that replays each
-            run on a Cloudflare Worker before accepting the score.
-            <span class="ai-inline">A just-for-fun hobby project. Claude Code wrote nearly all of it while I steered.</span>
+            A browser tycoon game: grow a tech company from a 1978 garage to 2045.
+            <span class="ai-inline">Mostly AI-written, just for fun.</span>
           </span>
           <span class="more-links">
             <a href="https://cfrancis03.github.io/silicon-ascent/" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary">Play</a>
@@ -563,9 +569,7 @@
           <span class="more-name">Unique GMs <span class="more-lang">JavaScript · web app</span></span>
           <span class="more-desc">
             Enter a Chess.com username and see every Grandmaster that player has beaten.
-            It fetches game archives in parallel, backs off when rate-limited, and caches
-            results in the browser.
-            <span class="ai-inline">A quick AI-assisted ("vibe-coded") side project.</span>
+            <span class="ai-inline">AI-assisted side project.</span>
           </span>
           <span class="more-links">
             <a href="https://cfrancis03.github.io/UniqueGMs/" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary">Try it</a>
@@ -575,8 +579,7 @@
         <li class="more-item">
           <span class="more-name">Boolic <span class="more-lang">Python</span></span>
           <span class="more-desc">
-            Boolean logic built entirely from lambda-calculus Church encodings, with a
-            prefix-notation parser and a REPL. Built in a day to learn lambda calculus.
+            Boolean logic built from lambda-calculus Church encodings, with a REPL.
           </span>
           <span class="more-links">
             <a href="https://github.com/cfrancis03/Boolic" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="Boolic source on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
@@ -585,7 +588,7 @@
         <li class="more-item">
           <span class="more-name">Brainfuck interpreter <span class="more-lang">Python</span></span>
           <span class="more-desc">
-            A small interpreter for the esoteric language, with example programs.
+            A small interpreter for the esoteric language.
           </span>
           <span class="more-links">
             <a href="https://github.com/cfrancis03/brainfuck-interpreter" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="Brainfuck interpreter source on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
@@ -594,8 +597,7 @@
         <li class="more-item">
           <span class="more-name">dotfiles <span class="more-lang">Nix</span></span>
           <span class="more-desc">
-            My NixOS and home configuration, declared in Nix so the whole machine can
-            be rebuilt from the repo.
+            My NixOS setup, declared in Nix.
           </span>
           <span class="more-links">
             <a href="https://github.com/cfrancis03/dotfiles" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="dotfiles on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
@@ -722,6 +724,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=408df32e" defer></script>
 </body>
 </html>

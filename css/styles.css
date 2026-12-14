@@ -553,6 +553,40 @@ ul { list-style: none; }
 .project-points li::before { content: '\203A\00a0'; color: var(--accent); font-weight: 700; }
 .project-size { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.8rem; }
 
+/* "More details" toggle on project cards: native <details>, no JS needed. */
+.more-toggle { margin-bottom: 1.2rem; }
+.more-toggle > summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 0.25rem 0;
+    border-radius: 4px;
+    user-select: none;
+}
+.more-toggle > summary::-webkit-details-marker { display: none; }
+.more-toggle > summary::after {
+    content: '';
+    width: 0.42em;
+    height: 0.42em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-0.12em) rotate(45deg);
+    transition: transform var(--transition);
+}
+.more-toggle[open] > summary::after { transform: translateY(0.12em) rotate(-135deg); }
+.more-toggle > summary:hover { opacity: 0.8; }
+.more-toggle[open] > summary { margin-bottom: 0.9rem; }
+.more-toggle[open] > :not(summary) { animation: toggle-in 0.25s ease; }
+@keyframes toggle-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.more-toggle .ai-note { margin-bottom: 0; }
+.more-toggle .project-points { margin: 0; }
+.project-card .project-description { margin-bottom: 0.6rem; }
+
 /* "More projects" — compact rows. */
 .more-list {
     border: 1px solid var(--border-subtle);
@@ -915,3 +949,6 @@ ul { list-style: none; }
 @media (min-width: 651px) {
     .stat-media { aspect-ratio: 16 / 10; }
 }
+
+/* Opening one card's details shouldn't stretch its neighbours in the row. */
+.featured-grid, .projects-grid { align-items: start; }
