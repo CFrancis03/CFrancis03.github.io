@@ -45,7 +45,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css?v=91acbe77" />
+<link rel="stylesheet" href="/css/styles.css?v=433c8383" />
 
 <script type="application/ld+json">
 {
@@ -152,11 +152,10 @@
         <p class="breadcrumb"><a href="/#projects">← All projects</a></p>
         <p class="feature-kicker">Interactive ML explainer · TypeScript</p>
         <h1 class="case-title">Threshold</h1>
-        <p class="case-lede">Seven short puzzles that teach how a neural network works. You build one by hand, neuron by neuron, until you hand the job to gradient descent and watch it learn.</p>
+        <p class="case-lede">Learn how a neural network works by building one by hand.</p>
         <dl class="case-meta">
-          <div><dt>Type</dt><dd>Interactive explainer, ~20 minutes</dd></div>
-          <div><dt>Stack</dt><dd>TypeScript, React, Vite, Vitest</dd></div>
-          <div><dt>Hosting</dt><dd>GitHub Pages via Actions, no backend</dd></div>
+          <div><dt>Length</dt><dd>7 puzzles, ~20 min</dd></div>
+          <div><dt>Stack</dt><dd>TypeScript, React, Vitest</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
         </dl>
         <div class="case-actions">
@@ -166,15 +165,8 @@
       </div>
     </header>
 
-    <section class="section case-section" aria-labelledby="idea">
+    <section class="section case-section">
       <div class="container">
-        <h2 id="idea">The idea</h2>
-        <div class="prose">
-          <p>Most explanations of neural networks start with equations. Threshold starts with a network you can touch. Every connection and neuron on the diagram can be dragged, and the output, the arithmetic and the decision boundary all update as you move it.</p>
-          <p>The seven levels build the idea in order:</p>
-          <ul><li><strong>One neuron, one job</strong> and <strong>Flip it</strong>: set weights and a bias by hand until a single neuron gives the right answers.</li><li><strong>Seeing the line</strong>: what you were really doing was positioning a line through the data.</li><li><strong>The impossible one</strong>: try to make one neuron do XOR. You can’t, and an interactive argument shows why.</li><li><strong>Hidden layers as feature detectors</strong> and <strong>Activation functions</strong>: add a hidden layer and see what the “squash” buys you.</li><li><strong>Let the machine learn</strong>: hand the job to gradient descent and watch it find the weights for you.</li></ul>
-          <p>Each level is a sentence or two, a puzzle, and a note on what you just worked out. The whole path takes about twenty minutes. Optional “Go deeper” notes, a glossary and a self-check sit underneath for anyone who wants more.</p>
-        </div>
         <div class="figure-pair">
         <figure class="case-figure ">
           <img src="/assets/projects/threshold-xor.webp" width="1280" height="800" loading="lazy" alt="Level 4: a single neuron attempting XOR. The live diagram, the decision-boundary plot and a truth table showing one of four rows correct." />
@@ -185,30 +177,43 @@
           <figcaption>The sandbox: any shape of network, five datasets and live training.</figcaption>
         </figure>
         </div>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="built">
-      <div class="container">
-        <h2 id="built">How it’s built</h2>
+        <div class="case-details-list">
+        <details class="case-details" id="idea">
+          <summary><h2>The idea</h2></summary>
+          <div class="case-details-body">
+        <div class="prose">
+          <p>Most explanations of neural networks start with equations. Threshold starts with a network you can touch. Every connection and neuron on the diagram can be dragged, and the output, the arithmetic and the decision boundary all update as you move it.</p>
+          <p>The seven levels build the idea in order:</p>
+          <ul><li><strong>One neuron, one job</strong> and <strong>Flip it</strong>: set weights and a bias by hand until a single neuron gives the right answers.</li><li><strong>Seeing the line</strong>: what you were really doing was positioning a line through the data.</li><li><strong>The impossible one</strong>: try to make one neuron do XOR. You can’t, and an interactive argument shows why.</li><li><strong>Hidden layers as feature detectors</strong> and <strong>Activation functions</strong>: add a hidden layer and see what the “squash” buys you.</li><li><strong>Let the machine learn</strong>: hand the job to gradient descent and watch it find the weights for you.</li></ul>
+          <p>Each level is a sentence or two, a puzzle, and a note on what you just worked out. The whole path takes about twenty minutes. Optional “Go deeper” notes, a glossary and a self-check sit underneath for anyone who wants more.</p>
+        </div>
+          </div>
+        </details>
+        <details class="case-details" id="built">
+          <summary><h2>How it’s built</h2></summary>
+          <div class="case-details-body">
         <div class="prose">
           <ul><li><strong>The network math has no dependencies.</strong> <code>src/nn/</code> holds the forward pass, backpropagation, loss functions and training as pure functions over plain arrays, with no React and no ML library. Every change returns a new network, which keeps the live diagrams and the sandbox simple.</li><li><strong>Diagrams are SVG components</strong> driven by that data: the network view, a “ledger” that writes out each weighted sum, and a canvas for the decision boundary.</li><li><strong>Static and serverless.</strong> Vite builds it with relative asset paths and hash routing, so deep links like <code>#/play/4</code> work on GitHub Pages without rewrite rules. Progress is kept in the visitor’s own <code>localStorage</code>.</li></ul>
         </div>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="tests">
-      <div class="container">
-        <h2 id="tests">Testing the claims, not just the code</h2>
+          </div>
+        </details>
+        <details class="case-details" id="tests">
+          <summary><h2>Tests</h2></summary>
+          <div class="case-details-body">
         <div class="prose">
           <p>A teaching tool that states something false is worse than none, so the test suite checks what the levels tell the player:</p>
           <ul><li><strong>Backprop is checked against numerical gradients</strong> across four network shapes, four activation functions and both loss functions.</li><li><strong>Every level is proved solvable</strong> by running a known answer through the real win condition, and proved non-trivial because an untouched network fails.</li><li><strong>“One neuron can’t do XOR” is verified</strong> by sweeping 68,000 single-neuron settings to confirm that three of four rows really is the ceiling.</li><li><strong>Level 7’s answer is found, not written down.</strong> The test runs the same training step the Train button runs, at the shipped learning rate.</li><li><strong>The learning-rate captions match the simulation.</strong> For every slider value, the “too small / about right / too big” label is compared against what actually happens over twenty steps.</li></ul>
         </div>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="how">
-      <div class="container">
-        <h2 id="how">How it was made</h2>
+          </div>
+        </details>
+        <details class="case-details" id="how">
+          <summary><h2>How it was made</h2></summary>
+          <div class="case-details-body">
         <div class="prose">
           <p>Built in TypeScript and React with Claude Code writing most of the code, under my direction and review. The tests above are how we kept it honest.</p>
+        </div>
+          </div>
+        </details>
         </div>
       </div>
     </section>
