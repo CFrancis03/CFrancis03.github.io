@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="dark light" />
 
-<title>Colton Francis — Software Engineer | C, C++, Python</title>
-<meta name="description" content="Colton Francis — entry-level software engineer and Computer Science student at Northern Illinois University. Systems projects in C, C++, and Python." />
+<title>Colton Francis — Software Engineer | ML, Python, TypeScript, C</title>
+<meta name="description" content="Colton Francis — entry-level software engineer and Computer Science student at Northern Illinois University. Deep-learning experiments, interactive ML explainers, and systems projects in C and C++." />
 <meta name="author" content="Colton Francis" />
 <link rel="canonical" href="https://coltonfrancis.dev/" />
 
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="Colton Francis" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Colton Francis — Software Engineer" />
-<meta property="og:description" content="Computer Science student at Northern Illinois University building systems projects in C, C++, and Python — a Lox interpreter, a Unix shell, and a terminal text editor." />
+<meta property="og:description" content="Computer Science student at Northern Illinois University. Projects: an 18-way LLM-authorship classifier (Qwen3 + LoRA), Threshold, an interactive neural-network puzzle game, and systems software in C." />
 <meta property="og:url" content="https://coltonfrancis.dev/" />
 <meta property="og:image" content="https://coltonfrancis.dev/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -31,7 +31,7 @@
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Colton Francis — Software Engineer" />
-<meta name="twitter:description" content="Computer Science student at Northern Illinois University building systems projects in C, C++, and Python." />
+<meta name="twitter:description" content="CS student at Northern Illinois University building ML experiments, interactive learning tools, and systems software." />
 <meta name="twitter:image" content="https://coltonfrancis.dev/assets/og-image.png" />
 <meta name="twitter:image:alt" content="Colton Francis — Software Engineer, Computer Science at NIU." />
 
@@ -66,10 +66,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/styles.css" />
 
-<!-- Structured data: tells Google who this page is about, which is what drives
-     name-query results and any knowledge panel. Every value here is drawn from
-     the page itself — note there is deliberately no telephone property and no
-     postal address, since neither appears on the site. -->
+<!-- Structured data: who this page is about and the main projects. Every
+     value is drawn from the page itself; there is deliberately no telephone
+     or postal address, since neither appears on the site. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -81,15 +80,21 @@
       "name": "Colton Francis",
       "description": "Portfolio of Colton Francis, entry-level software engineer.",
       "inLanguage": "en-US",
-      "publisher": { "@id": "https://coltonfrancis.dev/#colton" }
+      "publisher": {
+        "@id": "https://coltonfrancis.dev/#colton"
+      }
     },
     {
       "@type": "ProfilePage",
       "@id": "https://coltonfrancis.dev/#profile",
       "url": "https://coltonfrancis.dev/",
-      "name": "Colton Francis \u2014 Software Engineer",
-      "isPartOf": { "@id": "https://coltonfrancis.dev/#website" },
-      "about": { "@id": "https://coltonfrancis.dev/#colton" },
+      "name": "Colton Francis — Software Engineer",
+      "isPartOf": {
+        "@id": "https://coltonfrancis.dev/#website"
+      },
+      "about": {
+        "@id": "https://coltonfrancis.dev/#colton"
+      },
       "primaryImageOfPage": "https://coltonfrancis.dev/assets/og-image.png"
     },
     {
@@ -99,11 +104,13 @@
       "givenName": "Colton",
       "familyName": "Francis",
       "jobTitle": "Software Engineer",
-      "description": "Computer Science student at Northern Illinois University and entry-level software engineer focused on systems programming, interpreters, and machine learning.",
+      "description": "Computer Science student at Northern Illinois University and entry-level software engineer working on machine learning, interactive learning tools, and systems programming.",
       "url": "https://coltonfrancis.dev/",
       "image": "https://coltonfrancis.dev/assets/og-image.png",
       "email": "mailto:cfrancis85111@gmail.com",
-      "sameAs": ["https://github.com/cfrancis03"],
+      "sameAs": [
+        "https://github.com/cfrancis03"
+      ],
       "alumniOf": {
         "@type": "CollegeOrUniversity",
         "name": "Northern Illinois University",
@@ -116,39 +123,91 @@
         }
       },
       "knowsAbout": [
-        "C", "C++", "Python", "Systems programming", "Linux system administration",
-        "NixOS", "Git", "Interpreters", "Compilers", "Machine learning"
+        "Machine learning",
+        "Deep learning",
+        "PyTorch",
+        "Transformers",
+        "LoRA fine-tuning",
+        "Python",
+        "TypeScript",
+        "React",
+        "Flask",
+        "C",
+        "C++",
+        "Systems programming",
+        "Linux",
+        "NixOS"
       ]
     },
     {
       "@type": "SoftwareSourceCode",
-      "name": "Clox",
-      "description": "A complete tree-walk interpreter for the Lox language: scanning, parsing, AST evaluation, environments, and runtime.",
-      "programmingLanguage": "C++",
-      "codeRepository": "https://github.com/cfrancis03/clox",
-      "author": { "@id": "https://coltonfrancis.dev/#colton" }
+      "name": "Name That LLM",
+      "description": "Classifies which of 18 large language models wrote a short passage; compares TF-IDF, MLP, BiLSTM, DistilRoBERTa and Qwen3-0.6B with LoRA, with punctuation ablations.",
+      "programmingLanguage": "Python",
+      "codeRepository": "https://github.com/cfrancis03/guess-that-llm",
+      "author": {
+        "@id": "https://coltonfrancis.dev/#colton"
+      },
+      "url": "https://coltonfrancis.dev/projects/guess-that-llm.html"
     },
     {
       "@type": "SoftwareSourceCode",
-      "name": "Thesh",
-      "description": "A lightweight Unix shell with command execution, piping, redirection, background processes, built-ins, fork/exec, and signal handling.",
-      "programmingLanguage": "C",
-      "codeRepository": "https://github.com/cfrancis03/Thesh",
-      "author": { "@id": "https://coltonfrancis.dev/#colton" }
+      "name": "Threshold",
+      "description": "Seven interactive puzzles that teach how a neural network works, with backpropagation written from scratch and checked against numerical gradients.",
+      "programmingLanguage": "TypeScript",
+      "codeRepository": "https://github.com/cfrancis03/Threshold",
+      "author": {
+        "@id": "https://coltonfrancis.dev/#colton"
+      },
+      "url": "https://coltonfrancis.dev/projects/threshold.html",
+      "targetProduct": {
+        "@type": "WebApplication",
+        "name": "Threshold",
+        "url": "https://cfrancis03.github.io/Threshold/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (web browser)"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Python Lab",
+      "description": "A study app for a university Python course that runs real Python in the browser with Pyodide, with spaced-repetition review and offline support.",
+      "programmingLanguage": "TypeScript",
+      "codeRepository": "https://github.com/cfrancis03/pylab",
+      "author": {
+        "@id": "https://coltonfrancis.dev/#colton"
+      },
+      "url": "https://coltonfrancis.dev/projects/pylab.html",
+      "targetProduct": {
+        "@type": "WebApplication",
+        "name": "Python Lab",
+        "url": "https://cfrancis03.github.io/pylab/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (web browser)"
+      }
     },
     {
       "@type": "SoftwareSourceCode",
       "name": "Ceditr",
-      "description": "A terminal text editor with buffer management, cursor movement, insert/delete operations, file I/O, and raw terminal mode.",
+      "description": "A terminal text editor in C with raw-mode input, C/C++ syntax highlighting and incremental search.",
       "programmingLanguage": "C",
       "codeRepository": "https://github.com/cfrancis03/ceditr",
-      "author": { "@id": "https://coltonfrancis.dev/#colton" }
+      "author": {
+        "@id": "https://coltonfrancis.dev/#colton"
+      }
     }
   ]
 }
 </script>
 </head>
 <body>
+<!-- Icon sprite: each icon is defined once and referenced with <use>. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 16 16"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"/></symbol>
+</svg>
 
 <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -156,7 +215,6 @@
 <header class="site-nav">
   <nav class="nav-inner" aria-label="Main navigation">
     <a href="#hero" class="nav-logo">Colton Francis</a>
-
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -164,7 +222,6 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-
     <div class="nav-actions">
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
         <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
@@ -187,35 +244,41 @@
       <div class="hero-content">
         <p class="hero-greeting">Hi, I'm</p>
         <h1 class="hero-name">Colton Francis</h1>
-        <p class="hero-tagline">Entry-Level Software Engineer</p>
+        <p class="hero-tagline">Software Engineer · CS at NIU, class of 2027</p>
         <p class="hero-description">
-          Computer Science student at Northern Illinois University, passionate about
-          machine learning, artificial intelligence, and building impactful software.
+          I build machine-learning experiments, interactive learning tools, and
+          systems software. Most recently: a classifier that guesses which of 18
+          LLMs wrote a passage, and a puzzle game that teaches how neural networks learn.
         </p>
         <div class="hero-cta">
           <a href="#projects" class="btn btn-primary">View Projects</a>
           <a href="mailto:cfrancis85111@gmail.com" class="btn btn-secondary">Email Me</a>
           <a href="https://github.com/cfrancis03" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-            </svg>
+            <svg width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg>
             <span class="btn-label">GitHub</span>
           </a>
         </div>
       </div>
 
+      <!-- A real excerpt from Ceditr (error handling trimmed to fit). -->
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-code-block">
-          <span class="code-line"><span class="code-keyword">class</span> <span class="code-type">SoftwareEngineer</span> {</span>
-          <span class="code-line">  <span class="code-keyword">constructor</span>() {</span>
-          <span class="code-line">    <span class="code-this">this</span>.<span class="code-prop">name</span> = <span class="code-string">"Colton Francis"</span>;</span>
-          <span class="code-line">    <span class="code-this">this</span>.<span class="code-prop">focus</span> = <span class="code-string">"ML / AI"</span>;</span>
-          <span class="code-line">  }</span>
-          <span class="code-line">}</span>
+          <span class="code-file"><span>ceditr.c</span><span>excerpt</span></span>
+<span class="code-line"><span class="code-keyword">void</span> <span class="code-type">enableRawMode</span>() {</span>
+<span class="code-line">    tcgetattr(<span class="code-this">STDIN_FILENO</span>, &amp;E.<span class="code-prop">orig_termios</span>);</span>
+<span class="code-line">    atexit(disableRawMode);</span>
+<span class="code-line"> </span>
+<span class="code-line">    <span class="code-keyword">struct</span> <span class="code-type">termios</span> raw = E.<span class="code-prop">orig_termios</span>;</span>
+<span class="code-line">    <span class="code-comment">// no echo, no line buffering, no ^C/^Z</span></span>
+<span class="code-line">    raw.<span class="code-prop">c_lflag</span> &amp;= ~(<span class="code-this">ECHO</span> | <span class="code-this">ICANON</span> | <span class="code-this">IEXTEN</span> | <span class="code-this">ISIG</span>);</span>
+<span class="code-line">    raw.<span class="code-prop">c_oflag</span> &amp;= ~(<span class="code-this">OPOST</span>);</span>
+<span class="code-line">    raw.<span class="code-prop">c_cc</span>[<span class="code-this">VMIN</span>]  = <span class="code-string">0</span>;</span>
+<span class="code-line">    raw.<span class="code-prop">c_cc</span>[<span class="code-this">VTIME</span>] = <span class="code-string">1</span>;  <span class="code-comment">// 100 ms read timeout</span></span>
+<span class="code-line">    tcsetattr(<span class="code-this">STDIN_FILENO</span>, <span class="code-this">TCSAFLUSH</span>, &amp;raw);</span>
+<span class="code-line">}</span>
         </div>
       </div>
     </div>
-
     <div class="hero-scroll-indicator" aria-hidden="true">
       <span class="scroll-arrow">↓</span>
     </div>
@@ -228,29 +291,45 @@
       <div class="about-grid">
         <div class="about-text">
           <p>
-            I'm a dedicated Computer Science student at <strong>Northern Illinois University</strong>,
-            expected to graduate in <strong>Spring 2027</strong>. I'm actively seeking an
-            <strong>entry-level software engineering</strong> role or internship where I can
-            apply my strong programming skills in <strong>C, C++, and Python</strong>.
+            I'm a Computer Science student at <strong>Northern Illinois University</strong>,
+            graduating in <strong>Spring 2027</strong>, and I'm looking for an
+            <strong>entry-level software engineering</strong> role or internship.
           </p>
           <p>
-            I'm excited to apply my programming foundation to machine learning and AI,
-            and I'm actively learning and building projects in this space. I enjoy solving
-            complex problems and creating intelligent systems that make a difference.
+            Most of my recent work is in <strong>machine learning</strong>. For my Deep
+            Learning course I compared five classifiers on the question "which of 18 LLMs
+            wrote this passage?", from a TF-IDF baseline up to Qwen3 fine-tuned with
+            LoRA, then ran ablations to test whether punctuation is what gives a model away.
+            I also build <strong>interactive tools that teach</strong>: a neural-network
+            puzzle game and a Python study app that runs real Python in the browser.
+          </p>
+          <p>
+            I learned systems programming hands-on, by writing a terminal text editor
+            in C, a small Unix shell, and the start of a Lox interpreter in C++. I run
+            NixOS day to day and keep my machine configuration in Nix.
+          </p>
+          <p>
+            <strong>How I use AI:</strong> I build my recent projects with AI coding agents
+            (mostly Claude Code). I choose what to build and how it should work, review
+            what the agent writes, and test it. Each project below says how it was made.
           </p>
         </div>
         <div class="about-highlights">
           <div class="highlight-item">
             <span class="highlight-icon" aria-hidden="true">🎓</span>
-            <span class="highlight-label">BS Computer Science · NIU</span>
+            <span class="highlight-label">BS Computer Science · NIU · 2027</span>
           </div>
           <div class="highlight-item">
             <span class="highlight-icon" aria-hidden="true">🧠</span>
-            <span class="highlight-label">Machine Learning &amp; AI (in progress)</span>
+            <span class="highlight-label">PyTorch · Transformers · LoRA</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon" aria-hidden="true">🌐</span>
+            <span class="highlight-label">TypeScript · React · Flask</span>
           </div>
           <div class="highlight-item">
             <span class="highlight-icon" aria-hidden="true">💻</span>
-            <span class="highlight-label">C · C++ · Python · Linux</span>
+            <span class="highlight-label">C · C++ · Linux · Nix</span>
           </div>
         </div>
       </div>
@@ -261,72 +340,268 @@
   <section id="projects" class="section projects-section">
     <div class="container">
       <h2 class="section-title">Projects</h2>
+      <p class="section-intro">
+        Featured work first, each with a write-up. Below that are my systems
+        projects in C and C++, then smaller experiments.
+      </p>
+
+      <h3 class="subsection-title">Featured</h3>
+      <div class="featured-grid">
+
+        <!-- Name That LLM -->
+        <article class="feature-card">
+          <div class="feature-media stat-media">
+            <div class="stat-headline">
+              <span class="stat-number">35.0%</span>
+              <span class="stat-caption">test balanced accuracy across 18 models</span>
+            </div>
+            <div class="stat-headline">
+              <span class="stat-number" style="font-size:1.8rem;color:var(--text-muted)">5.6%</span>
+              <span class="stat-caption">random guessing</span>
+            </div>
+            <div class="stat-headline">
+              <span class="stat-number" style="font-size:1.8rem">~70%</span>
+              <span class="stat-caption">names the right lab (OpenAI, Google, Anthropic…)</span>
+            </div>
+          </div>
+          <div class="feature-body">
+            <p class="feature-kicker">Deep learning · course project</p>
+            <h4 class="feature-name">Name That LLM</h4>
+            <p class="feature-summary">
+              Given a short passage, which of 18 language models wrote it? A term
+              project for CSCI 490 Deep Learning, on a Kaggle dataset of 2,699 passages.
+            </p>
+            <ul class="feature-points">
+              <li>Compared <strong>five models</strong> on a split by prompt, so every test passage answers a prompt the model never saw: TF-IDF + logistic regression, an MLP, a BiLSTM, fully fine-tuned DistilRoBERTa, and Qwen3-0.6B with LoRA.</li>
+              <li><strong>Qwen3 + LoRA did best</strong> (0.350 test balanced accuracy). Telling apart models from the same lab was the hard part.</li>
+              <li>Ablations show punctuation carries signal but is <strong>redundant with word choice</strong>; removing it barely hurts the n-gram model.</li>
+              <li>3 seeds per model and 95% bootstrap intervals over prompts, so I could tell real gains from noise.</li>
+            </ul>
+            <ul class="tech-tags" aria-label="Technologies">
+              <li>Python</li><li>PyTorch</li><li>Transformers</li><li>PEFT / LoRA</li><li>scikit-learn</li><li>Colab</li>
+            </ul>
+            <p class="ai-note"><strong>How it was made:</strong> I chose the task, split, models and research question, ran every experiment, and checked the numbers. Claude Code wrote most of the scripts.</p>
+            <div class="project-links">
+              <a href="projects/guess-that-llm.html" class="btn btn-small btn-primary">Case study <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a href="https://github.com/CFrancis03/guess-that-llm/blob/main/report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-file"/></svg> Report (PDF)</a>
+              <a href="https://github.com/cfrancis03/guess-that-llm" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Threshold -->
+        <article class="feature-card">
+          <div class="feature-media">
+            <img src="assets/projects/threshold-xor.webp" width="1280" height="800" loading="lazy"
+                 alt="Threshold, level 4: a single neuron tries to learn XOR. Its decision boundary splits the four points but gets only one of four rows right." />
+          </div>
+          <div class="feature-body">
+            <p class="feature-kicker">Interactive ML explainer · TypeScript</p>
+            <h4 class="feature-name">Threshold</h4>
+            <p class="feature-summary">
+              Seven puzzles that teach how a neural network works. You build one by hand,
+              one neuron at a time, then hand the job to gradient descent and watch it learn.
+            </p>
+            <ul class="feature-points">
+              <li>Drag a connection to change its weight, or a neuron to change its bias, and the <strong>decision boundary redraws live</strong>.</li>
+              <li>Forward pass, backpropagation and training are <strong>written from scratch</strong> with no ML libraries, so the code is part of the explanation.</li>
+              <li><strong>Backprop is checked against numerical gradients</strong> across 4 network shapes, 4 activations and 2 loss functions.</li>
+              <li>Tests prove every level is solvable, and check level 4's claim that one neuron can't learn XOR across 68,000 settings.</li>
+            </ul>
+            <ul class="tech-tags" aria-label="Technologies">
+              <li>TypeScript</li><li>React</li><li>Vite</li><li>Vitest</li><li>SVG</li><li>GitHub Actions</li>
+            </ul>
+            <p class="ai-note"><strong>How it was made:</strong> built with Claude Code writing most of the code, under my direction and review.</p>
+            <div class="project-links">
+              <a href="projects/threshold.html" class="btn btn-small btn-primary">Case study <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a href="https://cfrancis03.github.io/Threshold/" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-external"/></svg> Try it</a>
+              <a href="https://github.com/cfrancis03/Threshold" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Python Lab -->
+        <article class="feature-card">
+          <div class="feature-media">
+            <img src="assets/projects/pylab-map.webp" width="1280" height="800" loading="lazy"
+                 alt="Python Lab's quest map: thirteen course regions, from Snake Nest to Exception Arena, joined by a trail." />
+          </div>
+          <div class="feature-body">
+            <p class="feature-kicker">Study tool · TypeScript + Pyodide</p>
+            <h4 class="feature-name">Python Lab</h4>
+            <p class="feature-summary">
+              A game-like study app for my Python course: a quest map of 13 regions with
+              lessons, code challenges and boss battles, running real Python in the browser.
+            </p>
+            <ul class="feature-points">
+              <li>Runs <strong>CPython in the browser</strong> (Pyodide in a Web Worker), self-hosted and cached by a service worker, so it <strong>works offline</strong>.</li>
+              <li>Review mode targets your weakest topics. Also has timed mock exams and <strong>spaced-repetition</strong> flashcards (1, 3, 7, 14, 30 days).</li>
+              <li>CI checks every answer against real CPython, then again inside Pyodide, so <strong>the answer key can't be wrong</strong>.</li>
+              <li>Passes an <strong>axe-core WCAG 2.1 AA</strong> audit in both themes. First load is about 205 kB gzipped; the editor and Python runtime load only when needed.</li>
+            </ul>
+            <ul class="tech-tags" aria-label="Technologies">
+              <li>TypeScript</li><li>React</li><li>Pyodide</li><li>Web Workers</li><li>Service Worker</li><li>zod</li>
+            </ul>
+            <p class="ai-note"><strong>How it was made:</strong> built for my own course, with Claude Code writing most of the code under my direction and review.</p>
+            <div class="project-links">
+              <a href="projects/pylab.html" class="btn btn-small btn-primary">Case study <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a href="https://cfrancis03.github.io/pylab/" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-external"/></svg> Try it</a>
+              <a href="https://github.com/cfrancis03/pylab" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- CSCI 467 group project -->
+        <article class="feature-card">
+          <div class="feature-media media-contain">
+            <img src="assets/projects/csci467-er.webp" width="987" height="928" loading="lazy"
+                 alt="Entity-relationship diagram: a sales associate creates quotes; each quote belongs to a customer and has line items and private notes." />
+          </div>
+          <div class="feature-body">
+            <p class="feature-kicker">Team project · full stack</p>
+            <h4 class="feature-name">Sales Quote &amp; Purchase Order System</h4>
+            <p class="feature-summary">
+              A team project for CSCI 467 (Software Engineering). Sales associates build
+              quotes for customers, headquarters reviews and approves them, and approved
+              quotes become purchase orders.
+            </p>
+            <ul class="feature-points">
+              <li><strong>Flask + SQLAlchemy JSON API</strong> with database migrations and seed data, and a PHP front end that proxies to it.</li>
+              <li><strong>Admin, sales and user roles</strong> with session login. Every write must carry a <strong>CSRF token</strong>.</li>
+              <li>Connects to <strong>two legacy systems</strong>: customer records in the course's MySQL database, and an external purchase-order service.</li>
+              <li>Designed from a use-case model and the ER diagram shown above.</li>
+            </ul>
+            <ul class="tech-tags" aria-label="Technologies">
+              <li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>SQLite</li><li>MySQL</li><li>PHP</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/cfrancis03/CSCI467-Group-Project" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Systems programming</h3>
       <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-header">
+            <h4 class="project-name">Ceditr</h4>
+            <span class="project-tag">C</span>
+          </div>
+          <p class="project-size">~1,000 lines · no dependencies</p>
+          <p class="project-description">
+            A terminal text editor modeled on antirez's <em>kilo</em>. It talks to the
+            terminal directly, using termios for raw mode and ANSI escape codes to draw the screen.
+          </p>
+          <ul class="project-points">
+            <li>Syntax highlighting for C/C++</li>
+            <li>Incremental search with match navigation</li>
+            <li>Warns before quitting with unsaved changes</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/cfrancis03/ceditr" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
+          </div>
+        </article>
 
         <article class="project-card">
           <div class="project-header">
-            <h3 class="project-name">Clox</h3>
+            <h4 class="project-name">Thesh</h4>
+            <span class="project-tag">C</span>
+          </div>
+          <p class="project-size">small, educational</p>
+          <p class="project-description">
+            A minimal Unix shell: a read–parse–execute loop that launches programs with
+            <code>fork</code>, <code>execvp</code> and <code>waitpid</code>.
+          </p>
+          <ul class="project-points">
+            <li>Built-ins: <code>cd</code>, <code>echo</code>, <code>help</code>, <code>exit</code></li>
+            <li>Runs any program on <code>PATH</code></li>
+            <li>Next: pipes and redirection</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/cfrancis03/Thesh" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-header">
+            <h4 class="project-name">Clox</h4>
             <span class="project-tag">C++</span>
           </div>
+          <p class="project-size">in progress · scanner stage</p>
           <p class="project-description">
-            A complete tree-walk interpreter for the Lox language, built from the
-            <em>Crafting Interpreters</em> book. Handles scanning, parsing, AST evaluation,
-            environments, and runtime.
+            A C++ port of the Lox language from <em>Crafting Interpreters</em>. The scanner
+            is done: a REPL that turns source code into tokens.
           </p>
+          <ul class="project-points">
+            <li>Keywords, identifiers, numbers and strings</li>
+            <li>One- and two-character operators</li>
+            <li>Next: parser, AST and tree-walk evaluator</li>
+          </ul>
           <div class="project-links">
-            <a href="https://github.com/cfrancis03/clox" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-              </svg>
-              Source
-            </a>
-            <!-- PLACEHOLDER: Clox is a CLI tool with no hosted demo. Swap this span for a
-                 real link if one ever exists. -->
-            <span class="project-demo-placeholder">Demo</span>
+            <a href="https://github.com/cfrancis03/clox" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
           </div>
         </article>
-
-        <article class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">Thesh</h3>
-            <span class="project-tag">C</span>
-          </div>
-          <p class="project-description">
-            A lightweight Unix shell with command execution, piping, redirection,
-            background processes, built-ins, fork/exec, and signal handling.
-          </p>
-          <div class="project-links">
-            <a href="https://github.com/cfrancis03/Thesh" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-              </svg>
-              Source
-            </a>
-            <span class="project-demo-placeholder">Demo</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-header">
-            <h3 class="project-name">Ceditr</h3>
-            <span class="project-tag">C</span>
-          </div>
-          <p class="project-description">
-            A terminal text editor with buffer management, cursor movement,
-            insert/delete operations, file I/O, and raw terminal mode.
-          </p>
-          <div class="project-links">
-            <a href="https://github.com/cfrancis03/ceditr" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-              </svg>
-              Source
-            </a>
-            <span class="project-demo-placeholder">Demo</span>
-          </div>
-        </article>
-
       </div>
+
+      <h3 class="subsection-title">More projects</h3>
+      <ul class="more-list">
+        <li class="more-item">
+          <span class="more-name">Silicon Ascent <span class="more-lang">TypeScript · game</span></span>
+          <span class="more-desc">
+            A browser tycoon game: grow a tech company from a 1978 garage to 2045. It has a
+            300-node tech tree, rival companies, and an online leaderboard that replays each
+            run on a Cloudflare Worker before accepting the score.
+            <span class="ai-inline">A just-for-fun hobby project. Claude Code wrote nearly all of it while I steered.</span>
+          </span>
+          <span class="more-links">
+            <a href="https://cfrancis03.github.io/silicon-ascent/" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary">Play</a>
+            <a href="https://github.com/cfrancis03/silicon-ascent" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="Silicon Ascent source on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
+          </span>
+        </li>
+        <li class="more-item">
+          <span class="more-name">Unique GMs <span class="more-lang">JavaScript · web app</span></span>
+          <span class="more-desc">
+            Enter a Chess.com username and see every Grandmaster that player has beaten.
+            It fetches game archives in parallel, backs off when rate-limited, and caches
+            results in the browser.
+            <span class="ai-inline">A quick AI-assisted ("vibe-coded") side project.</span>
+          </span>
+          <span class="more-links">
+            <a href="https://cfrancis03.github.io/UniqueGMs/" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary">Try it</a>
+            <a href="https://github.com/cfrancis03/UniqueGMs" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="Unique GMs source on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
+          </span>
+        </li>
+        <li class="more-item">
+          <span class="more-name">Boolic <span class="more-lang">Python</span></span>
+          <span class="more-desc">
+            Boolean logic built entirely from lambda-calculus Church encodings, with a
+            prefix-notation parser and a REPL. Built in a day to learn lambda calculus.
+          </span>
+          <span class="more-links">
+            <a href="https://github.com/cfrancis03/Boolic" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="Boolic source on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
+          </span>
+        </li>
+        <li class="more-item">
+          <span class="more-name">Brainfuck interpreter <span class="more-lang">Python</span></span>
+          <span class="more-desc">
+            A small interpreter for the esoteric language, with example programs.
+          </span>
+          <span class="more-links">
+            <a href="https://github.com/cfrancis03/brainfuck-interpreter" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="Brainfuck interpreter source on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
+          </span>
+        </li>
+        <li class="more-item">
+          <span class="more-name">dotfiles <span class="more-lang">Nix</span></span>
+          <span class="more-desc">
+            My NixOS and home configuration, declared in Nix so the whole machine can
+            be rebuilt from the repo.
+          </span>
+          <span class="more-links">
+            <a href="https://github.com/cfrancis03/dotfiles" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="dotfiles on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
+          </span>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -340,7 +615,16 @@
             <h3 class="edu-school">Northern Illinois University</h3>
             <p class="edu-location">DeKalb, IL</p>
             <p class="edu-degree">BS in Computer Science</p>
-            <p class="edu-date">Expected Graduation: Spring 2027</p>
+            <p class="edu-date">Expected graduation: Spring 2027</p>
+            <div class="edu-coursework">
+              <h4>Relevant coursework</h4>
+              <ul class="coursework-list">
+                <li><span class="course-code">CSCI 490</span>Deep Learning · <a href="projects/guess-that-llm.html">term project</a></li>
+                <li><span class="course-code">CSCI 503</span>Python · <a href="projects/pylab.html">built a study app</a></li>
+                <li><span class="course-code">CSCI 467</span>Software Engineering · <a href="https://github.com/cfrancis03/CSCI467-Group-Project" target="_blank" rel="noopener noreferrer">team project</a></li>
+                <li><span class="course-code">CSCI 466</span>Databases · <a href="https://github.com/cfrancis03/CSCI466-Group-Project" target="_blank" rel="noopener noreferrer">team project</a></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -355,27 +639,46 @@
         <div class="skill-group">
           <h3 class="skill-group-title">Languages</h3>
           <ul class="skill-pills">
+            <li>Python</li>
+            <li>TypeScript / JavaScript</li>
             <li>C</li>
             <li>C++</li>
-            <li>Python</li>
-            <li>JavaScript / TypeScript</li>
+            <li>SQL</li>
+            <li>PHP</li>
+            <li>Bash</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-group-title">Machine Learning</h3>
+          <ul class="skill-pills">
+            <li>PyTorch</li>
+            <li>Hugging Face Transformers</li>
+            <li>LoRA / PEFT</li>
+            <li>scikit-learn</li>
+            <li>Experiment design &amp; ablations</li>
+            <li>Bootstrap confidence intervals</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-group-title">Web</h3>
+          <ul class="skill-pills">
+            <li>React</li>
+            <li>Vite</li>
+            <li>Flask</li>
+            <li>REST APIs</li>
+            <li>Pyodide / Web Workers</li>
+            <li>Accessibility (WCAG)</li>
           </ul>
         </div>
         <div class="skill-group">
           <h3 class="skill-group-title">Systems &amp; Tools</h3>
           <ul class="skill-pills">
-            <li>Linux System Administration</li>
+            <li>Linux</li>
             <li>Nix / NixOS</li>
-            <li>Version Control (Git)</li>
-            <li>Bash / Shell Scripting</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3 class="skill-group-title">Software Engineering</h3>
-          <ul class="skill-pills">
-            <li>Project Management</li>
-            <li>Software Design</li>
-            <li class="skill-pending">ML/AI (learning)</li>
+            <li>Git &amp; GitHub Actions</li>
+            <li>Vitest / Playwright</li>
+            <li>Claude Code</li>
+            <li>Google Colab</li>
           </ul>
         </div>
       </div>
@@ -388,10 +691,9 @@
       <h2 class="section-title">Contact</h2>
       <div class="contact-content">
         <p class="contact-text">
-          I'm currently exploring entry-level software engineering opportunities and
-          internships. Feel free to reach out — I'd love to connect.
+          I'm looking for entry-level software engineering roles and internships,
+          especially in ML or developer tooling. Feel free to reach out.
         </p>
-
         <ul class="contact-links">
           <li>
             <a href="mailto:cfrancis85111@gmail.com" class="contact-link">

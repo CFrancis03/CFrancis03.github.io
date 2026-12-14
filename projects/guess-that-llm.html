@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark light" />
+<title>Name That LLM: which model wrote this passage? — Colton Francis</title>
+<meta name="description" content="Case study: classifying which of 18 LLMs wrote a passage. Five models from TF-IDF to Qwen3 + LoRA, with a punctuation ablation study." />
+<meta name="author" content="Colton Francis" />
+<link rel="canonical" href="https://coltonfrancis.dev/projects/guess-that-llm.html" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Colton Francis" />
+<meta property="og:title" content="Name That LLM: which model wrote this passage? — Colton Francis" />
+<meta property="og:description" content="Case study: classifying which of 18 LLMs wrote a passage. Five models from TF-IDF to Qwen3 + LoRA, with a punctuation ablation study." />
+<meta property="og:url" content="https://coltonfrancis.dev/projects/guess-that-llm.html" />
+<meta property="og:image" content="https://coltonfrancis.dev/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Name That LLM: which model wrote this passage? — Colton Francis" />
+<meta name="twitter:description" content="Case study: classifying which of 18 LLMs wrote a passage. Five models from TF-IDF to Qwen3 + LoRA, with a punctuation ablation study." />
+<meta name="twitter:image" content="https://coltonfrancis.dev/assets/og-image.png" />
+
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<!-- Same pre-paint theme script as the home page. -->
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem('theme-preference');
+      var theme = (stored === 'light' || stored === 'dark')
+        ? stored
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    } catch (e) { /* storage blocked — fall through to the dark default */ }
+    document.documentElement.classList.add('js');
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Name That LLM: case study",
+      "description": "Classifies which of 18 large language models wrote a short passage; compares TF-IDF, MLP, BiLSTM, DistilRoBERTa and Qwen3-0.6B with LoRA, with punctuation ablations.",
+      "url": "https://coltonfrancis.dev/projects/guess-that-llm.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://coltonfrancis.dev/#colton",
+        "name": "Colton Francis",
+        "url": "https://coltonfrancis.dev/"
+      },
+      "inLanguage": "en-US",
+      "about": {
+        "@id": "https://coltonfrancis.dev/projects/guess-that-llm.html#code"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Name That LLM",
+      "description": "Classifies which of 18 large language models wrote a short passage; compares TF-IDF, MLP, BiLSTM, DistilRoBERTa and Qwen3-0.6B with LoRA, with punctuation ablations.",
+      "programmingLanguage": "Python",
+      "codeRepository": "https://github.com/cfrancis03/guess-that-llm",
+      "author": {
+        "@type": "Person",
+        "@id": "https://coltonfrancis.dev/#colton",
+        "name": "Colton Francis",
+        "url": "https://coltonfrancis.dev/"
+      },
+      "url": "https://coltonfrancis.dev/projects/guess-that-llm.html",
+      "@id": "https://coltonfrancis.dev/projects/guess-that-llm.html#code"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Projects",
+          "item": "https://coltonfrancis.dev/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Name That LLM",
+          "item": "https://coltonfrancis.dev/projects/guess-that-llm.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Icon sprite: each icon is defined once and referenced with <use>. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 16 16"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-nav">
+  <nav class="nav-inner" aria-label="Main navigation">
+    <a href="/" class="nav-logo">Colton Francis</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#projects">Projects</a></li>
+      <li><a href="/#education">Education</a></li>
+      <li><a href="/#skills">Skills</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+        <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" type="button"
+              aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <article>
+    <header class="case-header">
+      <div class="container">
+        <p class="breadcrumb"><a href="/#projects">← All projects</a></p>
+        <p class="feature-kicker">Deep learning · CSCI 490 term project</p>
+        <h1 class="case-title">Name That LLM</h1>
+        <p class="case-lede">Which of 18 language models wrote a given passage? I compared five classifiers, from a TF-IDF baseline to a LoRA fine-tuned Qwen3, then tested whether punctuation is what gives a model away.</p>
+        <dl class="case-meta">
+          <div><dt>Role</dt><dd>Solo project</dd></div>
+          <div><dt>Course</dt><dd>CSCI 490 Deep Learning, NIU · Fall 2026</dd></div>
+          <div><dt>Stack</dt><dd>Python, PyTorch, Transformers, PEFT, scikit-learn</dd></div>
+          <div><dt>Best result</dt><dd>0.350 test balanced accuracy (chance 0.056)</dd></div>
+        </dl>
+        <div class="case-actions">
+          <a href="https://github.com/CFrancis03/guess-that-llm/blob/main/report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-file"/></svg> Read the report (PDF)</a>
+          <a href="https://github.com/CFrancis03/guess-that-llm/blob/main/presentation.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-file"/></svg> Slides</a>
+          <a href="https://github.com/cfrancis03/guess-that-llm" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="section case-section" aria-labelledby="problem">
+      <div class="container">
+        <h2 id="problem">The problem</h2>
+        <div class="prose">
+          <p>The input is a 40–250 word passage written by an LLM. The output is which of <strong>18 models</strong> from six labs (OpenAI, Google, Anthropic, Qwen, ZAI and Moonshot AI) wrote it. Random guessing scores 5.6%.</p>
+          <blockquote>“Beneath a ferocious sky warped by monstrous gravity, the neutron star’s crust endures unimaginable torment. Here, atomic lattices violently collapse…” — written by <code>gemini-3.8-flash</code></blockquote>
+          <p>Knowing which model wrote a text helps check whether a service runs the model it says it does, and trace where generated content came from. It is hard because the passages are short, every model answers the same prompts, and models from the same lab sound alike.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section case-section" aria-labelledby="setup">
+      <div class="container">
+        <h2 id="setup">Setting up a fair test</h2>
+        <div class="prose">
+          <p>The data is the training set of the <a href="https://www.kaggle.com/competitions/name-that-llm" target="_blank" rel="noopener noreferrer">Name That LLM</a> Kaggle competition: 2,699 passages answering 150 prompts (CC BY-SA 4.0).</p>
+          <ul><li><strong>Split by prompt, not by passage</strong> (100 / 25 / 25 prompts = 1,799 / 450 / 450 passages). Every answer to a prompt stays in one split, so the model is always tested on prompts it has never seen.</li><li><strong>Balanced accuracy</strong> is the main metric, so each of the 18 models counts equally. I also report the share of passages where it names the right lab, macro-F1 and confusion matrices.</li><li><strong>All choices made on validation; test used once.</strong> Three seeds per neural model, plus 95% bootstrap intervals that resample prompts (1,000 resamples), because a 25-prompt test set is small.</li></ul>
+          <p>The project was built in levels: a simple baseline (Level 0), small neural networks (Level 1), fine-tuned pretrained transformers (Level 2), and a research question of my own (Level 3).</p>
+        </div>
+      </div>
+    </section>
+    <section class="section case-section" aria-labelledby="results">
+      <div class="container">
+        <h2 id="results">Results</h2>
+        <figure class="bar-chart" aria-labelledby="chart-title">
+          <p class="bar-chart-title" id="chart-title">Test balanced accuracy by model</p>
+          <p class="bar-chart-sub">450 held-out passages from 25 unseen prompts. Higher is better. Exact values and validation scores are in the table below.</p>
+          <div class="bar-rows">
+            <div class="bar-row" title="Qwen3-0.6B + LoRA: 0.350 (± 0.028 over 3 seeds)"><span class="bar-label">Qwen3-0.6B + LoRA</span><span class="bar-track" style="--w:87.5%"><span class="bar"></span><span class="bar-value">0.350</span></span></div>
+            <div class="bar-row" title="MLP on TF-IDF: 0.300 (± 0.003 over 3 seeds)"><span class="bar-label">MLP on TF-IDF</span><span class="bar-track" style="--w:75.0%"><span class="bar"></span><span class="bar-value">0.300</span></span></div>
+            <div class="bar-row" title="TF-IDF + logistic regression: 0.298 (deterministic baseline)"><span class="bar-label">TF-IDF + logistic regression</span><span class="bar-track" style="--w:74.5%"><span class="bar"></span><span class="bar-value">0.298</span></span></div>
+            <div class="bar-row" title="DistilRoBERTa, full fine-tune: 0.279 (± 0.002 over 3 seeds)"><span class="bar-label">DistilRoBERTa, full fine-tune</span><span class="bar-track" style="--w:69.8%"><span class="bar"></span><span class="bar-value">0.279</span></span></div>
+            <div class="bar-row" title="BiLSTM: 0.191 (± 0.005 over 3 seeds)"><span class="bar-label">BiLSTM</span><span class="bar-track" style="--w:47.8%"><span class="bar"></span><span class="bar-value">0.191</span></span></div>
+            <div class="bar-row bar-muted" title="Random guess (1 in 18): 0.056 (chance level)"><span class="bar-label">Random guess (1 in 18)</span><span class="bar-track" style="--w:14.0%"><span class="bar"></span><span class="bar-value">0.056</span></span></div>
+          </div>
+          <div class="bar-axis" aria-hidden="true"><span></span><span class="bar-axis-scale"><span>0</span><span>0.10</span><span>0.20</span><span>0.30</span><span>0.40</span></span></div>
+        </figure>
+        <div class="table-wrap">
+          <table class="data-table"><caption class="visually-hidden">Balanced accuracy by model</caption><thead><tr><th scope="col">Level · model</th><th scope="col" class="num">Validation</th><th scope="col" class="num">Test</th><th scope="col" class="num">Right lab (val / test)</th></tr></thead><tbody><tr><th scope="row">0 · TF-IDF char n-grams + logistic regression</th><td class="num">0.264</td><td class="num">0.298</td><td class="num">0.642 / 0.633</td></tr><tr><th scope="row">1 · MLP on TF-IDF char n-grams</th><td class="num">0.276 ± 0.007</td><td class="num">0.300 ± 0.003</td><td class="num">0.642 / 0.644</td></tr><tr><th scope="row">1 · BiLSTM on word + punctuation tokens</th><td class="num">0.201 ± 0.007</td><td class="num">0.191 ± 0.005</td><td class="num">0.556 / 0.560</td></tr><tr><th scope="row">2 · DistilRoBERTa, full fine-tune</th><td class="num">0.283 ± 0.010</td><td class="num">0.279 ± 0.002</td><td class="num">0.688 / 0.678</td></tr><tr class="row-best"><th scope="row">2 · Qwen3-0.6B-Base + LoRA (rank 16)</th><td class="num">0.310 ± 0.007</td><td class="num">0.350 ± 0.028</td><td class="num">0.676 / 0.696</td></tr></tbody></table>
+        </div>
+        <div class="prose">
+          <ul><li><strong>Qwen3 + LoRA is best on both splits</strong>, +0.05 over the MLP on test. The bootstrap intervals still overlap, so I report the gain as likely, not certain.</li><li><strong>Pretraining alone isn’t enough.</strong> DistilRoBERTa only ties the TF-IDF models. The larger pretrained model is what helps.</li><li><strong>The lab is easy; the model inside the lab is hard.</strong> The best models name the right lab about two-thirds of the time, and about half of their errors stay inside the right lab. The most common mix-ups are siblings: <code>gemini-3.7-flash</code> ↔ <code>gemini-3.8-flash</code> and <code>gpt-5.6-terra</code> → <code>gpt-5.6-luna</code>.</li></ul>
+        </div>
+        <figure class="case-figure ">
+          <img src="/assets/projects/llm-mlp-curves.webp" width="1280" height="486" loading="lazy" alt="Two plots for the MLP, seed 0. Left: training loss falls to near zero while validation loss bottoms out around epoch 12 and then rises. Right: validation balanced accuracy peaks at 0.282 at epoch 17, just above the Level 0 baseline." />
+          <figcaption>The MLP overfits: training loss goes to ~0 while validation loss rises after epoch 12. I keep the epoch with the best validation score (17 here).</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section case-section" aria-labelledby="level3">
+      <div class="container">
+        <h2 id="level3">My research question: is punctuation what gives a model away?</h2>
+        <div class="prose">
+          <p>One odd confusion stood out. Passages from <code>claude-fable-5</code> were often labeled as GLM models, and Claude and GLM are the two families that use the most em dashes. So I asked: <strong>how much of the identifying signal is in punctuation?</strong></p>
+          <p>I kept the baseline model fixed and changed only the text. <em>No punctuation</em> turns every non-alphanumeric character into a space. <em>Punctuation only</em> turns every word into <code>x</code> (“The rain, at last, stopped.” → “x x, x x, x.”). Each variant was run two ways: retrained on altered text, which shows how much signal is left, and tested only on altered text, which shows what the trained model relies on.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table"><caption class="visually-hidden">Punctuation ablation</caption><thead><tr><th scope="col">Text given to the model</th><th scope="col" class="num">Validation</th><th scope="col" class="num">Test</th></tr></thead><tbody><tr><th scope="row">Full text (baseline)</th><td class="num">0.264</td><td class="num">0.298</td></tr><tr><th scope="row">No punctuation, retrained</th><td class="num">0.260</td><td class="num">0.269</td></tr><tr><th scope="row">Punctuation only, retrained (483 features)</th><td class="num">0.182</td><td class="num">0.193</td></tr><tr><th scope="row">Punctuation only, test time only</th><td class="num">0.060</td><td class="num">0.060</td></tr></tbody></table>
+        </div>
+        <div class="prose">
+          <p><strong>Answer: no.</strong> Punctuation alone carries real signal: 0.18–0.19 balanced accuracy from just 483 features, about 3× chance. But it is redundant with the words. Removing it costs at most 0.04, and the Claude→GLM confusion survives without punctuation, which <strong>does not support my em-dash hypothesis</strong>.</p>
+          <p>The fine-tuned Qwen model behaves very differently. On validation it falls from 0.317 to 0.114 without punctuation, and to 0.080 with the words shuffled. I don’t read that as “Qwen identifies models by punctuation.” The classifier reads the last token, which is normally the final punctuation mark, and altered text is unlike anything it was trained on. What it does show is that the fine-tuned model is <strong>brittle</strong> to changes the n-gram model ignores.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section case-section" aria-labelledby="next">
+      <div class="container">
+        <h2 id="next">Limits and next steps</h2>
+        <div class="prose">
+          <ul><li>Retrain Qwen on altered text to separate “relies on punctuation” from “confused by unfamiliar input.”</li><li>Every Qwen seed kept its last epoch, so more training may help. That would be the first thing to try on validation.</li><li>A test set of 25 prompts is small, and the text was lowercased everywhere, so capitalization was never tested.</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="section case-section" aria-labelledby="how">
+      <div class="container">
+        <h2 id="how">How it was made</h2>
+        <div class="prose">
+          <p>This was my solo project for CSCI 490 (Deep Learning) at NIU, Fall 2026. I chose the task, the split, the models and the Level 3 question. I ran every experiment on Google Colab and checked every number against the result files. Claude Code wrote most of the training, evaluation and reporting scripts, and drafted parts of the write-up, which I read and edited. The repository’s README spells out which files came from where.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="case-next" aria-label="More projects">
+        <a href="/#projects" class="btn btn-small btn-ghost">← All projects</a>
+        <a href="/projects/threshold.html" class="btn btn-small btn-secondary">Next: Threshold <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-copy">&copy; <span id="footerYear">2026</span> Colton Francis. Built with <span class="footer-heart" aria-hidden="true">♥</span>.</p>
+    <p class="footer-small">Find me on <a href="https://github.com/cfrancis03" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
