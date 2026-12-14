@@ -64,7 +64,7 @@
      pulled the full variable font on both the weight and optical-size axes plus
      a separate italic file, for several times the bytes. -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/styles.css?v=91acbe77" />
+<link rel="stylesheet" href="css/styles.css?v=433c8383" />
 
 <!-- Structured data: who this page is about and the main projects. Every
      value is drawn from the page itself; there is deliberately no telephone
@@ -244,12 +244,8 @@
       <div class="hero-content">
         <p class="hero-greeting">Hi, I'm</p>
         <h1 class="hero-name">Colton Francis</h1>
-        <p class="hero-tagline">Software Engineer · CS at NIU, class of 2027</p>
-        <p class="hero-description">
-          I build machine-learning experiments, interactive learning tools, and
-          systems software. Most recently: a classifier that guesses which of 18
-          LLMs wrote a passage, and a puzzle game that teaches how neural networks learn.
-        </p>
+        <p class="hero-tagline">Software engineer · CS at NIU '27</p>
+        <p class="hero-description">ML experiments, learning tools, and systems code.</p>
         <div class="hero-cta">
           <a href="#projects" class="btn btn-primary">View Projects</a>
           <a href="mailto:cfrancis85111@gmail.com" class="btn btn-secondary">Email Me</a>
@@ -291,28 +287,15 @@
       <div class="about-grid">
         <div class="about-text">
           <p>
-            I'm a Computer Science student at <strong>Northern Illinois University</strong>,
-            graduating in <strong>Spring 2027</strong>, and I'm looking for an
-            <strong>entry-level software engineering</strong> role or internship.
+            CS student at <strong>Northern Illinois University</strong>, graduating
+            <strong>Spring 2027</strong>. Looking for entry-level software roles and internships.
           </p>
-          <p>
-            Most of my recent work is in <strong>machine learning</strong>. For my Deep
-            Learning course I compared five classifiers on the question "which of 18 LLMs
-            wrote this passage?", from a TF-IDF baseline up to Qwen3 fine-tuned with
-            LoRA, then ran ablations to test whether punctuation is what gives a model away.
-            I also build <strong>interactive tools that teach</strong>: a neural-network
-            puzzle game and a Python study app that runs real Python in the browser.
-          </p>
-          <p>
-            I learned systems programming hands-on, by writing a terminal text editor
-            in C, a small Unix shell, and the start of a Lox interpreter in C++. I run
-            NixOS day to day and keep my machine configuration in Nix.
-          </p>
-          <p>
-            <strong>How I use AI:</strong> I build my recent projects with AI coding agents
-            (mostly Claude Code). I choose what to build and how it should work, review
-            what the agent writes, and test it. Each project below says how it was made.
-          </p>
+          <p>I work on machine learning, tools that teach, and systems code in C.</p>
+          <details class="more-toggle">
+            <summary>How I use AI</summary>
+            <p class="ai-note">I build with AI coding agents (mostly Claude Code): I decide what to build,
+            review what the agent writes, and test it. Each project says how it was made.</p>
+          </details>
         </div>
         <div class="about-highlights">
           <div class="highlight-item">
@@ -340,9 +323,6 @@
   <section id="projects" class="section projects-section">
     <div class="container">
       <h2 class="section-title">Projects</h2>
-      <p class="section-intro">
-        Tap <strong>More details</strong> on any card, or open a case study for the full write-up.
-      </p>
 
       <h3 class="subsection-title">Featured</h3>
       <div class="featured-grid">
@@ -352,7 +332,7 @@
           <div class="feature-media stat-media">
             <div class="stat-headline">
               <span class="stat-number">35.0%</span>
-              <span class="stat-caption">accuracy picking 1 of 18 models</span>
+              <span class="stat-caption">accuracy</span>
             </div>
             <div class="stat-headline">
               <span class="stat-number" style="font-size:1.8rem;color:var(--text-muted)">5.6%</span>
@@ -362,9 +342,7 @@
           <div class="feature-body">
             <p class="feature-kicker">Deep learning · course project</p>
             <h4 class="feature-name">Name That LLM</h4>
-            <p class="feature-summary">
-              Which of 18 LLMs wrote a passage? Five classifiers, from TF-IDF to a LoRA fine-tuned Qwen3.
-            </p>
+            <p class="feature-summary">Which of 18 LLMs wrote this text?</p>
             <details class="more-toggle">
               <summary>More details</summary>
               <ul class="feature-points">
@@ -395,9 +373,7 @@
           <div class="feature-body">
             <p class="feature-kicker">Interactive ML explainer · TypeScript</p>
             <h4 class="feature-name">Threshold</h4>
-            <p class="feature-summary">
-              Seven puzzles that teach how neural networks learn: build one by hand, then let gradient descent take over.
-            </p>
+            <p class="feature-summary">Learn neural networks by building one by hand.</p>
             <details class="more-toggle">
               <summary>More details</summary>
               <ul class="feature-points">
@@ -428,9 +404,7 @@
           <div class="feature-body">
             <p class="feature-kicker">Study tool · TypeScript + Pyodide</p>
             <h4 class="feature-name">Python Lab</h4>
-            <p class="feature-summary">
-              A study game for my Python course that runs real Python in the browser.
-            </p>
+            <p class="feature-summary">A study game that runs real Python in the browser.</p>
             <details class="more-toggle">
               <summary>More details</summary>
               <ul class="feature-points">
@@ -460,10 +434,8 @@
           </div>
           <div class="feature-body">
             <p class="feature-kicker">Team project · full stack</p>
-            <h4 class="feature-name">Sales Quote &amp; Purchase Order System</h4>
-            <p class="feature-summary">
-              Team project: a quote-to-purchase-order system with a Flask API and PHP front end.
-            </p>
+            <h4 class="feature-name">Quote &amp; Order System</h4>
+            <p class="feature-summary">Team-built quote and purchase-order system.</p>
             <details class="more-toggle">
               <summary>More details</summary>
               <ul class="feature-points">
@@ -490,10 +462,7 @@
             <h4 class="project-name">Ceditr</h4>
             <span class="project-tag">C</span>
           </div>
-          <p class="project-size">~1,000 lines · no dependencies</p>
-          <p class="project-description">
-            A terminal text editor in C, modeled on antirez's <em>kilo</em>.
-          </p>
+          <p class="project-description">Terminal text editor in C.</p>
           <details class="more-toggle">
             <summary>More details</summary>
             <ul class="project-points">
@@ -512,10 +481,7 @@
             <h4 class="project-name">Thesh</h4>
             <span class="project-tag">C</span>
           </div>
-          <p class="project-size">small, educational</p>
-          <p class="project-description">
-            A minimal Unix shell built on <code>fork</code>, <code>execvp</code> and <code>waitpid</code>.
-          </p>
+          <p class="project-description">Minimal Unix shell in C.</p>
           <details class="more-toggle">
             <summary>More details</summary>
             <ul class="project-points">
@@ -534,10 +500,7 @@
             <h4 class="project-name">Clox</h4>
             <span class="project-tag">C++</span>
           </div>
-          <p class="project-size">in progress · scanner stage</p>
-          <p class="project-description">
-            A C++ port of Lox from <em>Crafting Interpreters</em>. The scanner is done.
-          </p>
+          <p class="project-description">Lox scanner in C++ (in progress).</p>
           <details class="more-toggle">
             <summary>More details</summary>
             <ul class="project-points">
@@ -556,10 +519,7 @@
       <ul class="more-list">
         <li class="more-item">
           <span class="more-name">Silicon Ascent <span class="more-lang">TypeScript · game</span></span>
-          <span class="more-desc">
-            A browser tycoon game: grow a tech company from a 1978 garage to 2045.
-            <span class="ai-inline">Mostly AI-written, just for fun.</span>
-          </span>
+          <span class="more-desc">Tech-company tycoon game. <span class="ai-inline">AI-written</span></span>
           <span class="more-links">
             <a href="https://cfrancis03.github.io/silicon-ascent/" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary">Play</a>
             <a href="https://github.com/cfrancis03/silicon-ascent" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="Silicon Ascent source on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
@@ -567,10 +527,7 @@
         </li>
         <li class="more-item">
           <span class="more-name">Unique GMs <span class="more-lang">JavaScript · web app</span></span>
-          <span class="more-desc">
-            Enter a Chess.com username and see every Grandmaster that player has beaten.
-            <span class="ai-inline">AI-assisted side project.</span>
-          </span>
+          <span class="more-desc">Every Grandmaster you've beaten on Chess.com. <span class="ai-inline">AI-assisted</span></span>
           <span class="more-links">
             <a href="https://cfrancis03.github.io/UniqueGMs/" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-secondary">Try it</a>
             <a href="https://github.com/cfrancis03/UniqueGMs" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="Unique GMs source on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
@@ -578,27 +535,21 @@
         </li>
         <li class="more-item">
           <span class="more-name">Boolic <span class="more-lang">Python</span></span>
-          <span class="more-desc">
-            Boolean logic built from lambda-calculus Church encodings, with a REPL.
-          </span>
+          <span class="more-desc">Boolean logic from Church encodings.</span>
           <span class="more-links">
             <a href="https://github.com/cfrancis03/Boolic" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="Boolic source on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
           </span>
         </li>
         <li class="more-item">
           <span class="more-name">Brainfuck interpreter <span class="more-lang">Python</span></span>
-          <span class="more-desc">
-            A small interpreter for the esoteric language.
-          </span>
+          <span class="more-desc">Esoteric-language interpreter.</span>
           <span class="more-links">
             <a href="https://github.com/cfrancis03/brainfuck-interpreter" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="Brainfuck interpreter source on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
           </span>
         </li>
         <li class="more-item">
           <span class="more-name">dotfiles <span class="more-lang">Nix</span></span>
-          <span class="more-desc">
-            My NixOS setup, declared in Nix.
-          </span>
+          <span class="more-desc">My NixOS config.</span>
           <span class="more-links">
             <a href="https://github.com/cfrancis03/dotfiles" target="_blank" rel="noopener noreferrer" class="btn btn-small btn-ghost" aria-label="dotfiles on GitHub"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg></a>
           </span>
@@ -615,18 +566,17 @@
         <div class="edu-item">
           <div class="edu-content">
             <h3 class="edu-school">Northern Illinois University</h3>
-            <p class="edu-location">DeKalb, IL</p>
             <p class="edu-degree">BS in Computer Science</p>
-            <p class="edu-date">Expected graduation: Spring 2027</p>
-            <div class="edu-coursework">
-              <h4>Relevant coursework</h4>
+            <p class="edu-date">Graduating Spring 2027</p>
+            <details class="more-toggle edu-coursework">
+              <summary>Relevant coursework</summary>
               <ul class="coursework-list">
                 <li><span class="course-code">CSCI 490</span>Deep Learning · <a href="projects/guess-that-llm.html">term project</a></li>
                 <li><span class="course-code">CSCI 503</span>Python · <a href="projects/pylab.html">built a study app</a></li>
                 <li><span class="course-code">CSCI 467</span>Software Engineering · <a href="https://github.com/cfrancis03/CSCI467-Group-Project" target="_blank" rel="noopener noreferrer">team project</a></li>
                 <li><span class="course-code">CSCI 466</span>Databases · <a href="https://github.com/cfrancis03/CSCI466-Group-Project" target="_blank" rel="noopener noreferrer">team project</a></li>
               </ul>
-            </div>
+            </details>
           </div>
         </div>
       </div>
@@ -642,45 +592,36 @@
           <h3 class="skill-group-title">Languages</h3>
           <ul class="skill-pills">
             <li>Python</li>
-            <li>TypeScript / JavaScript</li>
+            <li>TypeScript</li>
             <li>C</li>
             <li>C++</li>
             <li>SQL</li>
-            <li>PHP</li>
-            <li>Bash</li>
           </ul>
         </div>
         <div class="skill-group">
           <h3 class="skill-group-title">Machine Learning</h3>
           <ul class="skill-pills">
             <li>PyTorch</li>
-            <li>Hugging Face Transformers</li>
-            <li>LoRA / PEFT</li>
+            <li>Transformers</li>
+            <li>LoRA</li>
             <li>scikit-learn</li>
-            <li>Experiment design &amp; ablations</li>
-            <li>Bootstrap confidence intervals</li>
           </ul>
         </div>
         <div class="skill-group">
           <h3 class="skill-group-title">Web</h3>
           <ul class="skill-pills">
             <li>React</li>
-            <li>Vite</li>
             <li>Flask</li>
-            <li>REST APIs</li>
-            <li>Pyodide / Web Workers</li>
-            <li>Accessibility (WCAG)</li>
+            <li>Vite</li>
           </ul>
         </div>
         <div class="skill-group">
           <h3 class="skill-group-title">Systems &amp; Tools</h3>
           <ul class="skill-pills">
             <li>Linux</li>
-            <li>Nix / NixOS</li>
-            <li>Git &amp; GitHub Actions</li>
-            <li>Vitest / Playwright</li>
+            <li>Nix</li>
+            <li>Git</li>
             <li>Claude Code</li>
-            <li>Google Colab</li>
           </ul>
         </div>
       </div>
@@ -692,10 +633,7 @@
     <div class="container">
       <h2 class="section-title">Contact</h2>
       <div class="contact-content">
-        <p class="contact-text">
-          I'm looking for entry-level software engineering roles and internships,
-          especially in ML or developer tooling. Feel free to reach out.
-        </p>
+        <p class="contact-text">Open to entry-level roles and internships.</p>
         <ul class="contact-links">
           <li>
             <a href="mailto:cfrancis85111@gmail.com" class="contact-link">

@@ -45,7 +45,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css?v=91acbe77" />
+<link rel="stylesheet" href="/css/styles.css?v=433c8383" />
 
 <script type="application/ld+json">
 {
@@ -145,44 +145,22 @@
         <p class="breadcrumb"><a href="/#projects">← All projects</a></p>
         <p class="feature-kicker">Deep learning · CSCI 490 term project</p>
         <h1 class="case-title">Name That LLM</h1>
-        <p class="case-lede">Which of 18 language models wrote a given passage? I compared five classifiers, from a TF-IDF baseline to a LoRA fine-tuned Qwen3, then tested whether punctuation is what gives a model away.</p>
+        <p class="case-lede">Can a model tell which of 18 LLMs wrote a passage?</p>
         <dl class="case-meta">
-          <div><dt>Role</dt><dd>Solo project</dd></div>
-          <div><dt>Course</dt><dd>CSCI 490 Deep Learning, NIU · Fall 2026</dd></div>
-          <div><dt>Stack</dt><dd>Python, PyTorch, Transformers, PEFT, scikit-learn</dd></div>
-          <div><dt>Best result</dt><dd>0.350 test balanced accuracy (chance 0.056)</dd></div>
+          <div><dt>Course</dt><dd>CSCI 490 Deep Learning · solo</dd></div>
+          <div><dt>Stack</dt><dd>PyTorch, Transformers, LoRA</dd></div>
+          <div><dt>Best result</dt><dd>35.0% vs 5.6% chance</dd></div>
         </dl>
         <div class="case-actions">
-          <a href="https://github.com/CFrancis03/guess-that-llm/blob/main/report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-file"/></svg> Read the report (PDF)</a>
+          <a href="https://github.com/CFrancis03/guess-that-llm/blob/main/report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-file"/></svg> Report (PDF)</a>
           <a href="https://github.com/CFrancis03/guess-that-llm/blob/main/presentation.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-file"/></svg> Slides</a>
           <a href="https://github.com/cfrancis03/guess-that-llm" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
         </div>
       </div>
     </header>
 
-    <section class="section case-section" aria-labelledby="problem">
+    <section class="section case-section">
       <div class="container">
-        <h2 id="problem">The problem</h2>
-        <div class="prose">
-          <p>The input is a 40–250 word passage written by an LLM. The output is which of <strong>18 models</strong> from six labs (OpenAI, Google, Anthropic, Qwen, ZAI and Moonshot AI) wrote it. Random guessing scores 5.6%.</p>
-          <blockquote>“Beneath a ferocious sky warped by monstrous gravity, the neutron star’s crust endures unimaginable torment. Here, atomic lattices violently collapse…” — written by <code>gemini-3.8-flash</code></blockquote>
-          <p>Knowing which model wrote a text helps check whether a service runs the model it says it does, and trace where generated content came from. It is hard because the passages are short, every model answers the same prompts, and models from the same lab sound alike.</p>
-        </div>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="setup">
-      <div class="container">
-        <h2 id="setup">Setting up a fair test</h2>
-        <div class="prose">
-          <p>The data is the training set of the <a href="https://www.kaggle.com/competitions/name-that-llm" target="_blank" rel="noopener noreferrer">Name That LLM</a> Kaggle competition: 2,699 passages answering 150 prompts (CC BY-SA 4.0).</p>
-          <ul><li><strong>Split by prompt, not by passage</strong> (100 / 25 / 25 prompts = 1,799 / 450 / 450 passages). Every answer to a prompt stays in one split, so the model is always tested on prompts it has never seen.</li><li><strong>Balanced accuracy</strong> is the main metric, so each of the 18 models counts equally. I also report the share of passages where it names the right lab, macro-F1 and confusion matrices.</li><li><strong>All choices made on validation; test used once.</strong> Three seeds per neural model, plus 95% bootstrap intervals that resample prompts (1,000 resamples), because a 25-prompt test set is small.</li></ul>
-          <p>The project was built in levels: a simple baseline (Level 0), small neural networks (Level 1), fine-tuned pretrained transformers (Level 2), and a research question of my own (Level 3).</p>
-        </div>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="results">
-      <div class="container">
-        <h2 id="results">Results</h2>
         <figure class="bar-chart" aria-labelledby="chart-title">
           <p class="bar-chart-title" id="chart-title">Test balanced accuracy by model</p>
           <p class="bar-chart-sub">450 held-out passages from 25 unseen prompts. Higher is better. Exact values and validation scores are in the table below.</p>
@@ -196,6 +174,30 @@
           </div>
           <div class="bar-axis" aria-hidden="true"><span></span><span class="bar-axis-scale"><span>0</span><span>0.10</span><span>0.20</span><span>0.30</span><span>0.40</span></span></div>
         </figure>
+        <div class="case-details-list">
+        <details class="case-details" id="problem">
+          <summary><h2>The problem</h2></summary>
+          <div class="case-details-body">
+        <div class="prose">
+          <p>The input is a 40–250 word passage written by an LLM. The output is which of <strong>18 models</strong> from six labs (OpenAI, Google, Anthropic, Qwen, ZAI and Moonshot AI) wrote it. Random guessing scores 5.6%.</p>
+          <blockquote>“Beneath a ferocious sky warped by monstrous gravity, the neutron star’s crust endures unimaginable torment. Here, atomic lattices violently collapse…” — written by <code>gemini-3.8-flash</code></blockquote>
+          <p>Knowing which model wrote a text helps check whether a service runs the model it says it does, and trace where generated content came from. It is hard because the passages are short, every model answers the same prompts, and models from the same lab sound alike.</p>
+        </div>
+          </div>
+        </details>
+        <details class="case-details" id="setup">
+          <summary><h2>How I tested it</h2></summary>
+          <div class="case-details-body">
+        <div class="prose">
+          <p>The data is the training set of the <a href="https://www.kaggle.com/competitions/name-that-llm" target="_blank" rel="noopener noreferrer">Name That LLM</a> Kaggle competition: 2,699 passages answering 150 prompts (CC BY-SA 4.0).</p>
+          <ul><li><strong>Split by prompt, not by passage</strong> (100 / 25 / 25 prompts = 1,799 / 450 / 450 passages). Every answer to a prompt stays in one split, so the model is always tested on prompts it has never seen.</li><li><strong>Balanced accuracy</strong> is the main metric, so each of the 18 models counts equally. I also report the share of passages where it names the right lab, macro-F1 and confusion matrices.</li><li><strong>All choices made on validation; test used once.</strong> Three seeds per neural model, plus 95% bootstrap intervals that resample prompts (1,000 resamples), because a 25-prompt test set is small.</li></ul>
+          <p>The project was built in levels: a simple baseline (Level 0), small neural networks (Level 1), fine-tuned pretrained transformers (Level 2), and a research question of my own (Level 3).</p>
+        </div>
+          </div>
+        </details>
+        <details class="case-details" id="results">
+          <summary><h2>Full results</h2></summary>
+          <div class="case-details-body">
         <div class="table-wrap">
           <table class="data-table"><caption class="visually-hidden">Balanced accuracy by model</caption><thead><tr><th scope="col">Level · model</th><th scope="col" class="num">Validation</th><th scope="col" class="num">Test</th><th scope="col" class="num">Right lab (val / test)</th></tr></thead><tbody><tr><th scope="row">0 · TF-IDF char n-grams + logistic regression</th><td class="num">0.264</td><td class="num">0.298</td><td class="num">0.642 / 0.633</td></tr><tr><th scope="row">1 · MLP on TF-IDF char n-grams</th><td class="num">0.276 ± 0.007</td><td class="num">0.300 ± 0.003</td><td class="num">0.642 / 0.644</td></tr><tr><th scope="row">1 · BiLSTM on word + punctuation tokens</th><td class="num">0.201 ± 0.007</td><td class="num">0.191 ± 0.005</td><td class="num">0.556 / 0.560</td></tr><tr><th scope="row">2 · DistilRoBERTa, full fine-tune</th><td class="num">0.283 ± 0.010</td><td class="num">0.279 ± 0.002</td><td class="num">0.688 / 0.678</td></tr><tr class="row-best"><th scope="row">2 · Qwen3-0.6B-Base + LoRA (rank 16)</th><td class="num">0.310 ± 0.007</td><td class="num">0.350 ± 0.028</td><td class="num">0.676 / 0.696</td></tr></tbody></table>
         </div>
@@ -206,11 +208,11 @@
           <img src="/assets/projects/llm-mlp-curves.webp" width="1280" height="486" loading="lazy" alt="Two plots for the MLP, seed 0. Left: training loss falls to near zero while validation loss bottoms out around epoch 12 and then rises. Right: validation balanced accuracy peaks at 0.282 at epoch 17, just above the Level 0 baseline." />
           <figcaption>The MLP overfits: training loss goes to ~0 while validation loss rises after epoch 12. I keep the epoch with the best validation score (17 here).</figcaption>
         </figure>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="level3">
-      <div class="container">
-        <h2 id="level3">My research question: is punctuation what gives a model away?</h2>
+          </div>
+        </details>
+        <details class="case-details" id="level3">
+          <summary><h2>Is punctuation the giveaway?</h2></summary>
+          <div class="case-details-body">
         <div class="prose">
           <p>One odd confusion stood out. Passages from <code>claude-fable-5</code> were often labeled as GLM models, and Claude and GLM are the two families that use the most em dashes. So I asked: <strong>how much of the identifying signal is in punctuation?</strong></p>
           <p>I kept the baseline model fixed and changed only the text. <em>No punctuation</em> turns every non-alphanumeric character into a space. <em>Punctuation only</em> turns every word into <code>x</code> (“The rain, at last, stopped.” → “x x, x x, x.”). Each variant was run two ways: retrained on altered text, which shows how much signal is left, and tested only on altered text, which shows what the trained model relies on.</p>
@@ -222,21 +224,24 @@
           <p><strong>Answer: no.</strong> Punctuation alone carries real signal: 0.18–0.19 balanced accuracy from just 483 features, about 3× chance. But it is redundant with the words. Removing it costs at most 0.04, and the Claude→GLM confusion survives without punctuation, which <strong>does not support my em-dash hypothesis</strong>.</p>
           <p>The fine-tuned Qwen model behaves very differently. On validation it falls from 0.317 to 0.114 without punctuation, and to 0.080 with the words shuffled. I don’t read that as “Qwen identifies models by punctuation.” The classifier reads the last token, which is normally the final punctuation mark, and altered text is unlike anything it was trained on. What it does show is that the fine-tuned model is <strong>brittle</strong> to changes the n-gram model ignores.</p>
         </div>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="next">
-      <div class="container">
-        <h2 id="next">Limits and next steps</h2>
+          </div>
+        </details>
+        <details class="case-details" id="next">
+          <summary><h2>Limits and next steps</h2></summary>
+          <div class="case-details-body">
         <div class="prose">
           <ul><li>Retrain Qwen on altered text to separate “relies on punctuation” from “confused by unfamiliar input.”</li><li>Every Qwen seed kept its last epoch, so more training may help. That would be the first thing to try on validation.</li><li>A test set of 25 prompts is small, and the text was lowercased everywhere, so capitalization was never tested.</li></ul>
         </div>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="how">
-      <div class="container">
-        <h2 id="how">How it was made</h2>
+          </div>
+        </details>
+        <details class="case-details" id="how">
+          <summary><h2>How it was made</h2></summary>
+          <div class="case-details-body">
         <div class="prose">
           <p>This was my solo project for CSCI 490 (Deep Learning) at NIU, Fall 2026. I chose the task, the split, the models and the Level 3 question. I ran every experiment on Google Colab and checked every number against the result files. Claude Code wrote most of the training, evaluation and reporting scripts, and drafted parts of the write-up, which I read and edited. The repository’s README spells out which files came from where.</p>
+        </div>
+          </div>
+        </details>
         </div>
       </div>
     </section>

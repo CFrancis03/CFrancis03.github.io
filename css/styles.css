@@ -605,7 +605,16 @@ ul { list-style: none; }
 .more-name { font-weight: 700; }
 .more-lang { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); font-weight: 400; }
 .more-desc { color: var(--text-secondary); font-size: 0.92rem; }
-.more-desc .ai-inline { display: block; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
+.more-desc .ai-inline {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.05rem 0.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 40px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    vertical-align: 0.1em;
+}
 .more-links { display: flex; gap: 0.4rem; justify-content: flex-end; }
 
 /* ===== Education ===== */
@@ -952,3 +961,40 @@ ul { list-style: none; }
 
 /* Opening one card's details shouldn't stretch its neighbours in the row. */
 .featured-grid, .projects-grid { align-items: start; }
+
+/* Case studies: the visual stays open; every explanation is a collapsible row. */
+.case-section { padding: 0.5rem 0 1.5rem; }
+.case-details-list { margin-top: 2rem; border-top: 1px solid var(--border-subtle); }
+.case-details { border-bottom: 1px solid var(--border-subtle); }
+.case-details > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 0.25rem;
+    border-radius: 6px;
+}
+.case-details > summary::-webkit-details-marker { display: none; }
+.case-details > summary::after {
+    content: '';
+    flex: none;
+    width: 0.55em;
+    height: 0.55em;
+    border-right: 2px solid var(--text-secondary);
+    border-bottom: 2px solid var(--text-secondary);
+    transform: translateY(-0.15em) rotate(45deg);
+    transition: transform var(--transition);
+}
+.case-details[open] > summary::after { transform: translateY(0.15em) rotate(-135deg); }
+.case-details > summary:hover h2 { color: var(--accent); }
+.case-section .case-details > summary h2 { font-size: 1.2rem; margin: 0; transition: color var(--transition); }
+.case-details-body { padding: 0 0.25rem 1.6rem; animation: toggle-in 0.25s ease; }
+.case-details-body > :first-child { margin-top: 0; }
+
+.about-text .more-toggle { margin: 0.2rem 0 0; }
+.about-text .ai-note { margin: 0; }
+.edu-coursework.more-toggle { margin: 0.9rem 0 0; }
+.edu-coursework > summary { font-size: 0.85rem; }
+.case-details-list + * , .case-section + .container .case-next { border-top: none; }

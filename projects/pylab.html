@@ -45,7 +45,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css?v=91acbe77" />
+<link rel="stylesheet" href="/css/styles.css?v=433c8383" />
 
 <script type="application/ld+json">
 {
@@ -152,11 +152,10 @@
         <p class="breadcrumb"><a href="/#projects">← All projects</a></p>
         <p class="feature-kicker">Study tool · TypeScript + Pyodide</p>
         <h1 class="case-title">Python Lab</h1>
-        <p class="case-lede">A game-like study app for my Python course. It runs real Python in the browser, works offline, and its answer key is checked against CPython on every build.</p>
+        <p class="case-lede">A study game for my Python course that runs real Python in the browser.</p>
         <dl class="case-meta">
-          <div><dt>Course</dt><dd>CSCI 503/490 Python, NIU</dd></div>
-          <div><dt>Stack</dt><dd>TypeScript, React, Pyodide, CodeMirror, zod</dd></div>
-          <div><dt>Hosting</dt><dd>GitHub Pages via Actions</dd></div>
+          <div><dt>Course</dt><dd>CSCI 503 Python</dd></div>
+          <div><dt>Stack</dt><dd>TypeScript, React, Pyodide</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
         </dl>
         <div class="case-actions">
@@ -166,51 +165,57 @@
       </div>
     </header>
 
-    <section class="section case-section" aria-labelledby="idea">
+    <section class="section case-section">
       <div class="container">
-        <h2 id="idea">The idea</h2>
+        <figure class="case-figure ">
+          <img src="/assets/projects/pylab-map.webp" width="1280" height="800" loading="lazy" alt="The Python Lab quest map: thirteen regions joined by a dotted trail; the first, Snake Nest, is unlocked." />
+          <figcaption>The quest map. Clear a region’s boss to unlock the next one.</figcaption>
+        </figure>
+        <div class="case-details-list">
+        <details class="case-details" id="idea">
+          <summary><h2>The idea</h2></summary>
+          <div class="case-details-body">
         <div class="prose">
           <p>I built Python Lab to study for my own Python course (CSCI 503/490 at NIU). The course is a quest map of <strong>13 regions</strong> that follow the lectures, from Snake Nest and Variable Valley to Regex Jungle and Exception Arena. Each region has short lessons, “predict the output” questions, code challenges, visualizers, mini-games and a boss battle that unlocks the next region. XP, levels and streaks make it feel like a game.</p>
         </div>
-        <figure class="case-figure ">
-          <img src="/assets/projects/pylab-map.webp" width="1280" height="800" loading="lazy" alt="The Python Lab quest map: thirteen regions joined by a dotted trail; the first, Snake Nest, is unlocked." />
-          <figcaption>The quest map. Clear a region’s boss to unlock the next one, or turn on free roam.</figcaption>
-        </figure>
         <div class="prose">
           <p>For exam season, a <strong>Study</strong> menu adds:</p>
           <ul><li><strong>Review mode</strong>, which favors your weakest topics and the questions you’ve missed.</li><li><strong>Mock exams</strong> mixing chosen regions, optionally timed, with a per-topic breakdown.</li><li><strong>Daily flashcards</strong> with spaced repetition (reviews at 1, 3, 7, 14 and 30 days).</li><li>A <strong>dashboard</strong> of accuracy and weak spots, and a printable <strong>cheat sheet</strong>.</li></ul>
         </div>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="python">
-      <div class="container">
-        <h2 id="python">Real Python in the browser</h2>
+          </div>
+        </details>
+        <details class="case-details" id="python">
+          <summary><h2>Python in the browser</h2></summary>
+          <div class="case-details-body">
         <div class="prose">
           <ul><li>Code runs in <strong>CPython compiled to WebAssembly (Pyodide)</strong> inside a Web Worker, so a slow or infinite loop never freezes the page.</li><li>The 13 MB runtime is self-hosted, so there’s no CDN dependency, and it lives in its own long-lived cache, so a new deploy never downloads it again.</li><li>A service worker generated at build time caches the app, so <strong>lessons work offline</strong> after the first visit. When an update is ready, a banner offers to reload, and it never reloads in the middle of a quiz.</li></ul>
         </div>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="content">
-      <div class="container">
-        <h2 id="content">An answer key that can’t be wrong</h2>
+          </div>
+        </details>
+        <details class="case-details" id="content">
+          <summary><h2>Checked answer key</h2></summary>
+          <div class="case-details-body">
         <div class="prose">
           <p>Lessons are data, one file per region, validated by a <strong>zod</strong> schema. CI runs every code-challenge solution, predict-the-output answer, visualizer scenario and mini-game level <strong>against real CPython</strong>, then again <strong>inside Pyodide</strong>, the engine learners actually use. A wrong answer in the key fails the build.</p>
         </div>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="quality">
-      <div class="container">
-        <h2 id="quality">Fast and accessible</h2>
+          </div>
+        </details>
+        <details class="case-details" id="quality">
+          <summary><h2>Fast and accessible</h2></summary>
+          <div class="case-details-body">
         <div class="prose">
           <ul><li><strong>~205 kB gzipped</strong> to first load (the app, React and zod). The code editor (CodeMirror), each mini-game and the Python runtime load only when an activity needs them.</li><li>Passes an <strong>axe-core audit (WCAG 2.1 AA)</strong> in light and dark themes, at desktop and phone widths, with no horizontal scrolling at 375 px.</li><li>A skip link, focus moved on navigation, and a code editor that isn’t a keyboard trap (Esc, then Tab).</li><li>Sound effects are optional and off by default, and animations respect the system’s reduced-motion setting.</li></ul>
         </div>
-      </div>
-    </section>
-    <section class="section case-section" aria-labelledby="how">
-      <div class="container">
-        <h2 id="how">How it was made</h2>
+          </div>
+        </details>
+        <details class="case-details" id="how">
+          <summary><h2>How it was made</h2></summary>
+          <div class="case-details-body">
         <div class="prose">
           <p>Built for my own course, with Claude Code writing most of the code under my direction and review. GitHub Actions lints, tests, validates the content and deploys to GitHub Pages on every push.</p>
+        </div>
+          </div>
+        </details>
         </div>
       </div>
     </section>
