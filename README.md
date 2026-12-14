@@ -58,7 +58,8 @@ Requires Node 18+ (only to run `tsc` — the site itself has no runtime deps).
 
 ```bash
 npm install        # installs TypeScript
-npm run build      # compiles src/main.ts -> assets/js/main.js
+npm run build      # compiles src/main.ts -> assets/js/main.js, then stamps asset links
+npm run stamp      # only re-stamp the ?v=<hash> on css/js links (after a CSS-only edit)
 npm run watch      # same, but recompiles on save
 npm run typecheck  # type-check without emitting
 ```
@@ -66,6 +67,11 @@ npm run typecheck  # type-check without emitting
 `assets/js/main.js` **is committed to the repo on purpose**: GitHub Pages serves this
 repo as-is with no build step, so the compiled file has to be in version control.
 Always run `npm run build` and commit the result alongside any `src/main.ts` change.
+
+**Always run `npm run build` (or `npm run stamp`) after editing `css/styles.css` or
+`src/main.ts`.** It writes a content hash into every page's stylesheet and script links
+(`styles.css?v=1a2b3c4d`). GitHub Pages lets browsers cache files for 10 minutes; without
+the hash, visitors right after a deploy get the new HTML with the old cached CSS.
 
 ## Preview locally
 
