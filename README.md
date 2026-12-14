@@ -24,7 +24,11 @@ Total payload is roughly **40 KB** of HTML + CSS + JS (uncompressed, fonts and i
 
 ```
 .
-├── index.html                 # All page content
+├── index.html                 # Home page: hero, about, projects, education, skills
+├── projects/                  # One case-study page per featured project
+│   ├── guess-that-llm.html
+│   ├── threshold.html
+│   └── pylab.html
 ├── css/styles.css             # All styling + both theme palettes
 ├── src/main.ts                # TypeScript source (the thing you edit)
 ├── assets/
@@ -40,11 +44,12 @@ Total payload is roughly **40 KB** of HTML + CSS + JS (uncompressed, fonts and i
 ├── apple-touch-icon.png       # 180x180 iOS home-screen icon
 ├── site.webmanifest           # PWA/Android icon + name metadata
 ├── robots.txt                 # Allows all, points to the sitemap
-├── sitemap.xml                # Single URL; update <lastmod> on meaningful edits
+├── sitemap.xml                # Home + case studies; update <lastmod> on meaningful edits
 ├── 404.html                   # Styled, noindex; GitHub Pages serves it automatically
 └── assets/
     ├── og-image.png           # 1200x630 social preview card
-    └── icons/                 # 192/512 PNGs + maskable variant for the manifest
+    ├── icons/                 # 192/512 PNGs + maskable variant for the manifest
+    └── projects/              # Project screenshots and figures (WebP, ≤1280 px wide)
 ```
 
 ## Build
@@ -78,7 +83,7 @@ mostly works but is not identical to how Pages serves it.
 This is a user site (`<username>.github.io`), so the default branch **is** the site.
 
 1. `npm run build`
-2. Commit `index.html`, `css/`, `src/`, and `assets/`
+2. Commit `index.html`, `projects/`, `css/`, `src/`, and `assets/`
 3. Push to the branch configured under **Settings → Pages → Build and deployment**
    (source: *Deploy from a branch*, branch: `master` — or `main`, folder: `/ (root)`)
 4. Pages redeploys in ~1 minute
@@ -138,10 +143,24 @@ under `prefers-reduced-motion: reduce`; there's also a `@media print` block.
 
 ## Editing content
 
-All copy lives in `index.html` — there's no data file or templating to learn.
+Home-page copy lives in `index.html`; each case study is a standalone page in
+`projects/`. There's no data file or templating to learn.
 
-- **Projects** — duplicate an `<article class="project-card">` block. Each needs a
-  `project-tag`, a description, and a GitHub link.
+- **Projects** come in three tiers on the home page:
+  - **Featured**: `<article class="feature-card">` with a screenshot (or a
+    `.stat-media` panel), summary, bullet points, `.tech-tags`, an `.ai-note` saying
+    how it was made, and links. Link a case study from here.
+  - **Systems programming**: `<article class="project-card">` with a short
+    `.project-points` list.
+  - **More projects**: one `<li class="more-item">` row each.
+- **Case studies**: copy an existing page in `projects/`. Use absolute paths
+  (`/css/styles.css`, `/assets/...`) and keep the nav, the `themeToggle`/`navToggle`
+  IDs, and the `main.js` script tag so theming and the mobile menu work. Add the page
+  to `sitemap.xml`.
+- **Screenshots**: save as WebP under `assets/projects/`, at most 1280 px wide, and
+  give every `<img>` its `width`/`height` so the layout doesn't jump.
+- **Accuracy**: every number and feature on the site comes from the project's own
+  repository. Keep it that way: recruiters click through to the source.
 - **Skills** — add an `<li>` to any `.skill-pills` list. Add `class="skill-pending"`
   for a dashed, de-emphasised "still learning" pill.
 - **Education** — add another `<div class="edu-item">`.
@@ -199,10 +218,8 @@ Worth doing next, in rough order of payoff:
 
 ## Known gaps
 
-Marked with `PLACEHOLDER:` comments in `index.html`:
-
-- No live-demo URLs — all three projects are CLI tools, so each card shows a greyed-out
-  "Demo" label next to the Source link.
+- The CSCI 467 team project doesn't say which parts were mine yet.
+- The social preview card (`og-image.png`) still lists only C, C++, Python and Linux.
 - No LinkedIn or blog URL, so `sameAs` in the structured data lists only GitHub.
 - No résumé download — see **Contact details** below for why.
 
