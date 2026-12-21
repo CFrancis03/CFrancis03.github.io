@@ -196,6 +196,34 @@
   ]
 }
 </script>
+<style>
+  /* The sticky navigation occupies 64px plus its 1px border. */
+  #hero {
+    min-height: calc(100vh - 65px);
+    min-height: calc(100dvh - 65px);
+    text-align: center;
+    padding: 3.5rem 0 max(3.5rem, calc(3rem + env(safe-area-inset-bottom)));
+  }
+  #hero .hero-tagline { margin: 1rem auto 2rem; }
+  #hero .hero-scroll-indicator {
+    position: absolute;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    align-self: center;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    color: var(--text-secondary);
+    border-radius: 50%;
+  }
+  #hero .hero-scroll-indicator:hover { color: var(--accent); }
+  @media (max-height: 480px) {
+    #hero .hero-tagline { font-size: 1rem; margin: 0.5rem auto 1rem; }
+    #hero { padding: 0.5rem 0 calc(3rem + env(safe-area-inset-bottom)); }
+    #hero .hero-scroll-indicator { bottom: env(safe-area-inset-bottom); animation: none; }
+  }
+</style>
 </head>
 <body>
 <!-- Icon sprite: each icon is defined once and referenced with <use>. -->
@@ -236,12 +264,17 @@
 <main id="main">
 
   <!-- ===== HERO ===== -->
-  <section id="hero" class="section hero-section" style="min-height: 68svh; text-align: center">
+  <section id="hero" class="section hero-section">
     <div class="container">
       <h1 class="hero-name">Hi, I’m Colton<span style="color: var(--accent)">.</span></h1>
-      <p class="hero-tagline" style="margin: 1rem auto 2rem">I build machine learning tools and systems software.</p>
+      <p class="hero-tagline">I build machine learning tools and systems software.</p>
       <a href="#projects" class="btn btn-primary">View projects</a>
     </div>
+    <a class="hero-scroll-indicator" href="#about" aria-label="Scroll to About">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v17m-7-7 7 7 7-7"/>
+      </svg>
+    </a>
   </section>
 
   <!-- ===== ABOUT ===== -->
