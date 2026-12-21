@@ -35,10 +35,7 @@
 <meta name="twitter:image" content="https://coltonfrancis.dev/assets/og-image.png" />
 <meta name="twitter:image:alt" content="Colton Francis — Software Engineer, Computer Science at NIU." />
 
-<!-- Icons. favicon.ico stays at the site root because crawlers and older
-     browsers request /favicon.ico directly regardless of these tags. -->
-<link rel="icon" href="/favicon.ico" sizes="32x32" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.svg?v=08ce26e" type="image/svg+xml" sizes="any" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 
@@ -214,7 +211,7 @@
 <!-- ===== NAVIGATION ===== -->
 <header class="site-nav">
   <nav class="nav-inner" aria-label="Main navigation">
-    <a href="#hero" class="nav-logo">Colton Francis</a>
+    <a href="#hero" class="nav-logo">Colton</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -239,44 +236,11 @@
 <main id="main">
 
   <!-- ===== HERO ===== -->
-  <section id="hero" class="section hero-section">
-    <div class="container hero-container">
-      <div class="hero-content">
-        <p class="hero-greeting">Hi, I'm</p>
-        <h1 class="hero-name">Colton Francis</h1>
-        <p class="hero-tagline">Software engineer · CS at NIU '27</p>
-        <p class="hero-description">ML experiments, learning tools, and systems code.</p>
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="mailto:cfrancis85111@gmail.com" class="btn btn-secondary">Email Me</a>
-          <a href="https://github.com/cfrancis03" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-            <svg width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg>
-            <span class="btn-label">GitHub</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- A real excerpt from Ceditr (error handling trimmed to fit). -->
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-code-block">
-          <span class="code-file"><span>ceditr.c</span><span>excerpt</span></span>
-<span class="code-line"><span class="code-keyword">void</span> <span class="code-type">enableRawMode</span>() {</span>
-<span class="code-line">    tcgetattr(<span class="code-this">STDIN_FILENO</span>, &amp;E.<span class="code-prop">orig_termios</span>);</span>
-<span class="code-line">    atexit(disableRawMode);</span>
-<span class="code-line"> </span>
-<span class="code-line">    <span class="code-keyword">struct</span> <span class="code-type">termios</span> raw = E.<span class="code-prop">orig_termios</span>;</span>
-<span class="code-line">    <span class="code-comment">// no echo, no line buffering, no ^C/^Z</span></span>
-<span class="code-line">    raw.<span class="code-prop">c_lflag</span> &amp;= ~(<span class="code-this">ECHO</span> | <span class="code-this">ICANON</span> | <span class="code-this">IEXTEN</span> | <span class="code-this">ISIG</span>);</span>
-<span class="code-line">    raw.<span class="code-prop">c_oflag</span> &amp;= ~(<span class="code-this">OPOST</span>);</span>
-<span class="code-line">    raw.<span class="code-prop">c_cc</span>[<span class="code-this">VMIN</span>]  = <span class="code-string">0</span>;</span>
-<span class="code-line">    raw.<span class="code-prop">c_cc</span>[<span class="code-this">VTIME</span>] = <span class="code-string">1</span>;  <span class="code-comment">// 100 ms read timeout</span></span>
-<span class="code-line">    tcsetattr(<span class="code-this">STDIN_FILENO</span>, <span class="code-this">TCSAFLUSH</span>, &amp;raw);</span>
-<span class="code-line">}</span>
-        </div>
-      </div>
-    </div>
-    <div class="hero-scroll-indicator" aria-hidden="true">
-      <span class="scroll-arrow">↓</span>
+  <section id="hero" class="section hero-section" style="min-height: 68svh; text-align: center">
+    <div class="container">
+      <h1 class="hero-name">Hi, I’m Colton<span style="color: var(--accent)">.</span></h1>
+      <p class="hero-tagline" style="margin: 1rem auto 2rem">I build machine learning tools and systems software.</p>
+      <a href="#projects" class="btn btn-primary">View projects</a>
     </div>
   </section>
 
