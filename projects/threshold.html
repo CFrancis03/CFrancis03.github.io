@@ -1,155 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="color-scheme" content="dark light" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Colton Francis">
+<meta name="theme-color" content="#fffdf6">
+<script>
+  try {
+    if (localStorage.getItem('theme-preference') === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch {}
+</script>
 <title>Threshold: learn how a neural network works by touching one — Colton Francis</title>
 <meta name="description" content="Case study: seven interactive puzzles that teach neural networks, with backpropagation written from scratch and tests that verify every claim the game makes." />
-<meta name="author" content="Colton Francis" />
-<link rel="canonical" href="https://coltonfrancis.dev/projects/threshold.html" />
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
-<meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
-
-<meta property="og:type" content="article" />
-<meta property="og:site_name" content="Colton Francis" />
-<meta property="og:title" content="Threshold: learn how a neural network works by touching one — Colton Francis" />
-<meta property="og:description" content="Case study: seven interactive puzzles that teach neural networks, with backpropagation written from scratch and tests that verify every claim the game makes." />
-<meta property="og:url" content="https://coltonfrancis.dev/projects/threshold.html" />
-<meta property="og:image" content="https://coltonfrancis.dev/assets/og-image.png" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Threshold: learn how a neural network works by touching one — Colton Francis" />
-<meta name="twitter:description" content="Case study: seven interactive puzzles that teach neural networks, with backpropagation written from scratch and tests that verify every claim the game makes." />
-<meta name="twitter:image" content="https://coltonfrancis.dev/assets/og-image.png" />
-
-<link rel="icon" href="/favicon.ico" sizes="32x32" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
-
-<!-- Same pre-paint theme script as the home page. -->
-<script>
-  (function () {
-    try {
-      var stored = localStorage.getItem('theme-preference');
-      var theme = (stored === 'light' || stored === 'dark')
-        ? stored
-        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
-    } catch (e) { /* storage blocked — fall through to the dark default */ }
-    document.documentElement.classList.add('js');
-  })();
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css?v=433c8383" />
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "headline": "Threshold: case study",
-      "description": "Seven interactive puzzles that teach how a neural network works, with backpropagation written from scratch and checked against numerical gradients.",
-      "url": "https://coltonfrancis.dev/projects/threshold.html",
-      "author": {
-        "@type": "Person",
-        "@id": "https://coltonfrancis.dev/#colton",
-        "name": "Colton Francis",
-        "url": "https://coltonfrancis.dev/"
-      },
-      "inLanguage": "en-US",
-      "about": {
-        "@id": "https://coltonfrancis.dev/projects/threshold.html#code"
-      }
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "name": "Threshold",
-      "description": "Seven interactive puzzles that teach how a neural network works, with backpropagation written from scratch and checked against numerical gradients.",
-      "programmingLanguage": "TypeScript",
-      "codeRepository": "https://github.com/cfrancis03/Threshold",
-      "author": {
-        "@type": "Person",
-        "@id": "https://coltonfrancis.dev/#colton",
-        "name": "Colton Francis",
-        "url": "https://coltonfrancis.dev/"
-      },
-      "url": "https://coltonfrancis.dev/projects/threshold.html",
-      "targetProduct": {
-        "@type": "WebApplication",
-        "name": "Threshold",
-        "url": "https://cfrancis03.github.io/Threshold/",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Any (web browser)"
-      },
-      "@id": "https://coltonfrancis.dev/projects/threshold.html#code"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Projects",
-          "item": "https://coltonfrancis.dev/#projects"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Threshold",
-          "item": "https://coltonfrancis.dev/projects/threshold.html"
-        }
-      ]
-    }
-  ]
-}
-</script>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../portfolio.css">
+<script defer src="../portfolio.js"></script>
+<link rel="canonical" href="https://cfrancis03.github.io/projects/threshold.html">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:url" content="https://cfrancis03.github.io/projects/threshold.html">
+<meta property="og:image" content="https://cfrancis03.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
-<!-- Icon sprite: each icon is defined once and referenced with <use>. -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
-  <symbol id="i-external" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></symbol>
-  <symbol id="i-file" viewBox="0 0 16 16"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"/></symbol>
-</svg>
-
-<a class="skip-link" href="#main">Skip to main content</a>
-
-<header class="site-nav">
-  <nav class="nav-inner" aria-label="Main navigation">
-    <a href="/" class="nav-logo">Colton Francis</a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="/#about">About</a></li>
-      <li><a href="/#projects">Projects</a></li>
-      <li><a href="/#education">Education</a></li>
-      <li><a href="/#skills">Skills</a></li>
-      <li><a href="/#contact">Contact</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
-        <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
-      </button>
-      <button class="nav-toggle" id="navToggle" type="button"
-              aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
-    </div>
-  </nav>
-</header>
-
+<body class="study" id="hero-top">
+<button type="button" class="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 21 14Z"/><g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+</button>
 <main id="main">
   <article>
     <header class="case-header">
       <div class="container">
-        <p class="breadcrumb"><a href="/#projects">← All projects</a></p>
+        <p class="breadcrumb"><a href="../#projects">All projects</a></p>
         <p class="feature-kicker">Interactive ML explainer · TypeScript</p>
         <h1 class="case-title">Threshold</h1>
         <p class="case-lede">Learn how a neural network works by building one by hand.</p>
@@ -159,8 +40,8 @@
           <div><dt>Year</dt><dd>2026</dd></div>
         </dl>
         <div class="case-actions">
-          <a href="https://cfrancis03.github.io/Threshold/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-external"/></svg> Try it</a>
-          <a href="https://github.com/cfrancis03/Threshold" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small"><svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg> Source</a>
+          <a href="https://cfrancis03.github.io/Threshold/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small"> Try it</a>
+          <a href="https://github.com/cfrancis03/Threshold" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small"> Source</a>
         </div>
       </div>
     </header>
@@ -169,11 +50,11 @@
       <div class="container">
         <div class="figure-pair">
         <figure class="case-figure ">
-          <img src="/assets/projects/threshold-xor.webp" width="1280" height="800" loading="lazy" alt="Level 4: a single neuron attempting XOR. The live diagram, the decision-boundary plot and a truth table showing one of four rows correct." />
+          <img src="../assets/projects/threshold-xor.webp" width="1280" height="800" loading="lazy" alt="Level 4: a single neuron attempting XOR. The live diagram, the decision-boundary plot and a truth table showing one of four rows correct." />
           <figcaption>Level 4: the best a single neuron can do on XOR is three of four rows.</figcaption>
         </figure>
         <figure class="case-figure ">
-          <img src="/assets/projects/threshold-sandbox.webp" width="1280" height="800" loading="lazy" alt="The sandbox: a 2-4-1 network with tanh activations, a circle dataset, and training controls with a learning-rate slider." />
+          <img src="../assets/projects/threshold-sandbox.webp" width="1280" height="800" loading="lazy" alt="The sandbox: a 2-4-1 network with tanh activations, a circle dataset, and training controls with a learning-rate slider." />
           <figcaption>The sandbox: any shape of network, five datasets and live training.</figcaption>
         </figure>
         </div>
@@ -220,20 +101,12 @@
 
     <div class="container">
       <nav class="case-next" aria-label="More projects">
-        <a href="/#projects" class="btn btn-small btn-ghost">← All projects</a>
-        <a href="/projects/pylab.html" class="btn btn-small btn-secondary">Next: Python Lab <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="../#projects" class="btn btn-small btn-ghost">All projects</a>
+        <a href="pylab.html" class="btn btn-small btn-secondary">Next: Python Lab </a>
       </nav>
     </div>
   </article>
 </main>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <p class="footer-copy">&copy; <span id="footerYear">2026</span> Colton Francis. Built with <span class="footer-heart" aria-hidden="true">♥</span>.</p>
-    <p class="footer-small">Find me on <a href="https://github.com/cfrancis03" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-  </div>
-</footer>
-
-<script src="/assets/js/main.js?v=408df32e" defer></script>
+<footer><span>© 2026 Colton Francis</span><a href="#hero-top">Back to top</a></footer>
 </body>
 </html>

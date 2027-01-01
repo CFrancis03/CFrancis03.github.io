@@ -1,5 +1,4 @@
-# https://coltonfrancis.dev/
 User-agent: *
 Allow: /
 
-Sitemap: https://coltonfrancis.dev/sitemap.xml
+Sitemap: https://cfrancis03.github.io/sitemap.xml
